@@ -1,0 +1,5070 @@
+{
+  "behandlingId" : "01a2361f-0b86-7449-b270-b653e25e94ba",
+  "behandletHendelse" : {
+    "datatype" : "UUID",
+    "id" : "ffddf94e-31e8-4cbb-baf9-744f47582577",
+    "type" : "Søknad",
+    "skjedde" : "2018-06-21"
+  },
+  "regelverk" : "Dagpenger",
+  "behandlingskjedeId" : "01a2361f-0b86-7449-b270-b653e25e94ba",
+  "automatisk" : false,
+  "ident" : "14368968969",
+  "rettighetsperioder" : [ {
+    "fraOgMed" : "2018-06-21",
+    "harRett" : true,
+    "opprinnelse" : "Ny"
+  } ],
+  "opprettet" : "2026-12-02T10:38:54.451996",
+  "sistEndret" : "2026-12-02T10:38:56.09652",
+  "opplysninger" : [ {
+    "opplysningTypeId" : "01958ef2-e237-77c4-89e1-de91256e2e4a",
+    "navn" : "hendelseType",
+    "datatype" : "tekst",
+    "perioder" : [ {
+      "id" : "01a2361f-0b8a-7495-92fd-5580446d2bfd",
+      "opprettet" : "2026-12-02T10:38:53.96223",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "gyldigTilOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "SøknadInnsendtHendelse",
+        "datatype" : "tekst"
+      },
+      "kilde" : {
+        "type" : "System",
+        "registrert" : "2026-12-02T10:38:53.962213",
+        "meldingId" : "ac90756c-70b8-4d4b-ad70-fdb8027815dc"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9462-78af-8977-46092bb030eb",
+    "navn" : "fagsakId",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0b8a-7495-92fd-5580446d2bfe",
+      "opprettet" : "2026-12-02T10:38:53.962671",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "verdi" : {
+        "verdi" : -1201100182,
+        "datatype" : "heltall"
+      },
+      "kilde" : {
+        "type" : "System",
+        "registrert" : "2026-12-02T10:38:53.957314",
+        "meldingId" : "ac90756c-70b8-4d4b-ad70-fdb8027815dc"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-91d1-7df2-ba1d-4533f37fcc77",
+    "navn" : "søknadId",
+    "datatype" : "tekst",
+    "perioder" : [ {
+      "id" : "01a2361f-0b8a-7495-92fd-5580446d2bff",
+      "opprettet" : "2026-12-02T10:38:53.962721",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "ffddf94e-31e8-4cbb-baf9-744f47582577",
+        "datatype" : "tekst"
+      },
+      "kilde" : {
+        "type" : "System",
+        "registrert" : "2026-12-02T10:38:53.957314",
+        "meldingId" : "ac90756c-70b8-4d4b-ad70-fdb8027815dc"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-91d1-7df2-ba1d-4533f37fcc73",
+    "navn" : "Søknadsdato",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0c98-7198-b006-117a5b556073",
+      "opprettet" : "2026-12-02T10:38:54.232727",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-06-21",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "FraOgMedForOpplysning"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-940b-76ff-acf5-ba7bcb367234",
+    "navn" : "Aldersgrense",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0ca1-732a-b5e6-e8c41fa7c81e",
+      "opprettet" : "2026-12-02T10:38:54.241371",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 67,
+        "enhet" : "år",
+        "datatype" : "heltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01a01e21-17ce-70c4-aac1-d25c30ecfac9",
+    "navn" : "Har gitt alle nødvendige opplysninger?",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ca4-76c9-847a-9b20f21ab7ad",
+      "opprettet" : "2026-12-02T10:38:54.244103",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019c091e-e7aa-7e15-b339-b6276276ebf2",
+    "navn" : "Har satt frem skriftlig søknad",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ca6-728d-a0a7-632fec009a61",
+      "opprettet" : "2026-12-02T10:38:54.246543",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019bc5f8-5c56-7f36-bff1-b10c8165764d",
+    "navn" : "Mot bedre vitende har gitt uriktige opplysninger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ca9-76e9-8664-574b5f7489df",
+      "opprettet" : "2026-12-02T10:38:54.249052",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019bc5f8-8af4-73c7-8b15-6feecd7810d2",
+    "navn" : "Holder tilbake opplysninger som er viktige for rettigheter eller plikter etter denne loven",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0cac-7337-948a-ac63c2961670",
+      "opprettet" : "2026-12-02T10:38:54.252277",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019bc5f8-c377-740f-9df6-3c743b5144b1",
+    "navn" : "Uten rimelig grunn unnlater å etterkomme pålegg som er gitt med hjemmel i denne loven",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0cae-76c2-ab81-f3c8c18810f0",
+      "opprettet" : "2026-12-02T10:38:54.254458",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019bc5f8-fdf3-7240-afaf-52c0486eddc5",
+    "navn" : "Har gitt fullstendige og riktige opplysninger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0cd7-7232-b3b0-e59a5e9f4d9b",
+      "opprettet" : "2026-12-02T10:38:54.295254",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "IngenAv"
+        },
+        "opplysninger" : [ "01a2361f-0ca9-76e9-8664-574b5f7489df", "01a2361f-0cac-7337-948a-ac63c2961670", "01a2361f-0cae-76c2-ab81-f3c8c18810f0" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-91d1-7df2-ba1d-4533f37fcc74",
+    "navn" : "Ønsker dagpenger fra dato",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0d81-708d-9e18-d39e088e6068",
+      "opprettet" : "2026-12-02T10:38:54.465115",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-06-21",
+        "datatype" : "dato"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.421549",
+        "meldingId" : "95513ebb-946f-4964-9495-a8e1ac07f9d5"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-940b-76ff-acf5-ba7bcb367233",
+    "navn" : "Fødselsdato",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0d81-708d-9e18-d39e088e6069",
+      "opprettet" : "2026-12-02T10:38:54.465565",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "verdi" : {
+        "verdi" : "1993-12-02",
+        "datatype" : "dato"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.424169",
+        "meldingId" : "95513ebb-946f-4964-9495-a8e1ac07f9d5"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-91d1-7df2-ba1d-4533f37fcc75",
+    "navn" : "Søknadstidspunkt",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0dae-749a-ad2d-7cd84448523c",
+      "opprettet" : "2026-12-02T10:38:54.510321",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-06-21",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SisteAv"
+        },
+        "opplysninger" : [ "01a2361f-0c98-7198-b006-117a5b556073", "01a2361f-0d81-708d-9e18-d39e088e6068" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-940b-76ff-acf5-ba7bcb367235",
+    "navn" : "Dato søker når maks alder",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0db0-7595-a83f-81324237dc78",
+      "opprettet" : "2026-12-02T10:38:54.512887",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2060-12-02",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "LeggTilÅr"
+        },
+        "opplysninger" : [ "01a2361f-0d81-708d-9e18-d39e088e6069", "01a2361f-0ca1-732a-b5e6-e8c41fa7c81e" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-91d1-7df2-ba1d-4533f37fcc76",
+    "navn" : "Prøvingsdato",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0dde-7714-9e2f-6c084643de9d",
+      "opprettet" : "2026-12-02T10:38:54.558503",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-06-21",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Prøvingsdato"
+        },
+        "opplysninger" : [ "01a2361f-0dae-749a-ad2d-7cd84448523c" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-940b-76ff-acf5-ba7bcb367236",
+    "navn" : "Siste mulige dag bruker kan oppfylle alderskrav",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0de1-72bc-a0aa-ffd7f6534447",
+      "opprettet" : "2026-12-02T10:38:54.56157",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2060-12-31",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SisteDagIMåned"
+        },
+        "opplysninger" : [ "01a2361f-0db0-7595-a83f-81324237dc78" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-940b-76ff-acf5-ba7bcb367237",
+    "navn" : "Oppfyller kravet til alder",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0e09-72eb-b918-f24bff3991a1",
+      "opprettet" : "2026-12-02T10:38:54.601716",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "FørEllerLik"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d", "01a2361f-0de1-72bc-a0aa-ffd7f6534447" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019c0920-8b11-729a-866d-9f271f03ef2e",
+    "navn" : "Ønsker dagpenger ved framsatt søknad",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0e0c-73a7-b905-b423abc7b77d",
+      "opprettet" : "2026-12-02T10:38:54.604452",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9414-7823-8d29-0e25b7feb7ce",
+    "navn" : "Lovpålagt rapporteringsfrist for A-ordningen",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0e36-779d-8032-91532b3b5ba1",
+      "opprettet" : "2026-12-02T10:38:54.64623",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-06-05",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04246",
+    "navn" : "Maks lengde på opptjeningsperiode",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0e38-73ea-ad63-6823a6ce1bb7",
+      "opprettet" : "2026-12-02T10:38:54.648978",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 36,
+        "enhet" : "måneder",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04243",
+    "navn" : "Grunnbeløp",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0e3d-7126-b95b-b3ba1ae957b0",
+      "opprettet" : "2026-12-02T10:38:54.653384",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 96883,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f0423f",
+    "navn" : "Antall G for krav til 12 mnd arbeidsinntekt",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0e41-735b-bcdc-b13f8c6004cc",
+      "opprettet" : "2026-12-02T10:38:54.657751",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1.5,
+        "enhet" : "G",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04240",
+    "navn" : "Antall G for krav til 36 mnd arbeidsinntekt",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0e44-7626-9075-c4cd9d36ffd8",
+      "opprettet" : "2026-12-02T10:38:54.660773",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 3.0,
+        "enhet" : "G",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019db9de-afaf-7e46-98b4-2fd20655b80f",
+    "navn" : "Vurder rett fra og med",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0e46-777e-becb-7a2e3472fd32",
+      "opprettet" : "2026-12-02T10:38:54.662865",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-06-21",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "FraOgMedForOpplysning"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194ff86-a035-7eb0-9c60-21899f7cc0c1",
+    "navn" : "Skal reell arbeidssøker vurderes",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0e49-7409-b6ca-9b7e8151e951",
+      "opprettet" : "2026-12-02T10:38:54.665176",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019d0068-8037-7d91-bfff-de88f9e87fd3",
+    "navn" : "Skal gjenopptak vurderes",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0e4c-76c0-a376-6ce9936b5ddc",
+      "opprettet" : "2026-12-02T10:38:54.668009",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019f608d-f9c5-7ccc-a6f3-c53531d1f00c",
+    "navn" : "Skal eksport vurderes",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0e4e-70ed-a816-89ecc6911168",
+      "opprettet" : "2026-12-02T10:38:54.67067",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01a0c316-a2e9-7088-acb1-da5596bd0055",
+    "navn" : "Skal etablering vurderes",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0e50-77a2-b358-4bf09f502718",
+      "opprettet" : "2026-12-02T10:38:54.672703",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019c092a-7759-700a-9f7d-f4415b91e8db",
+    "navn" : "Oppfyller kravet til framsatt søknad",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0e53-729f-b3ac-2c4fc74a8ce8",
+      "opprettet" : "2026-12-02T10:38:54.675134",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Alle"
+        },
+        "opplysninger" : [ "01a2361f-0ca6-728d-a0a7-632fec009a61", "01a2361f-0e0c-73a7-b905-b423abc7b77d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9414-7823-8d29-0e25b7feb7cf",
+    "navn" : "Arbeidsgivers rapporteringsfrist",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0e58-718a-81c0-3dc10139d2de",
+      "opprettet" : "2026-12-02T10:38:54.680372",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-06-05",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "FørsteArbeidsdag"
+        },
+        "opplysninger" : [ "01a2361f-0e36-779d-8032-91532b3b5ba1" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04248",
+    "navn" : "Inntektskrav for siste 12 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0e5b-752c-b56c-1046fccb36ca",
+      "opprettet" : "2026-12-02T10:38:54.683237",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 145324.5,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-0e3d-7126-b95b-b3ba1ae957b0", "01a2361f-0e41-735b-bcdc-b13f8c6004cc" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04249",
+    "navn" : "Inntektskrav for siste 36 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0e5d-7211-b2f6-ea60b6ad0b68",
+      "opprettet" : "2026-12-02T10:38:54.685133",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 290649,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-0e3d-7126-b95b-b3ba1ae957b0", "01a2361f-0e44-7626-9075-c4cd9d36ffd8" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a769",
+    "navn" : "Minimum vanlig arbeidstid",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0e60-731d-9d28-7036c41d55d8",
+      "opprettet" : "2026-12-02T10:38:54.688137",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 18.75,
+        "enhet" : "timer",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019ffffa-05bf-7428-ba34-ef848dab0f39",
+    "navn" : "Ønsker å være registrert som arbeidssøker",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0e63-7685-aeb8-817999670c1e",
+      "opprettet" : "2026-12-02T10:38:54.691035",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0e46-777e-becb-7a2e3472fd32" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9414-7823-8d29-0e25b7feb7d0",
+    "navn" : "Siste avsluttende kalendermåned",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0e66-74dc-9b88-a1feae85379e",
+      "opprettet" : "2026-12-02T10:38:54.69413",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-05-31",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SisteavsluttendeKalenderMåned"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d", "01a2361f-0e58-718a-81c0-3dc10139d2de" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04247",
+    "navn" : "Første måned av opptjeningsperiode",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0e69-7371-8708-8d5dfe810453",
+      "opprettet" : "2026-12-02T10:38:54.697306",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2015-06-01",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "TrekkFraMåned"
+        },
+        "opplysninger" : [ "01a2361f-0e66-74dc-9b88-a1feae85379e", "01a2361f-0e38-73ea-ad63-6823a6ce1bb7" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04244",
+    "navn" : "Inntektsopplysninger",
+    "datatype" : "inntekt",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb7-72a3-bb92-8eb5a1f52b55",
+      "opprettet" : "2026-12-02T10:38:54.775497",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "01J677GHJRC2H08Q55DASFD0XX",
+        "datatype" : "tekst"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.756387",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d", "01a2361f-0e66-74dc-9b88-a1feae85379e", "01a2361f-0e69-7371-8708-8d5dfe810453" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9441-7d1b-a06a-6727543a141e",
+    "navn" : "Kan jobbe heltid og deltid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb7-72a3-bb92-8eb5a1f52b56",
+      "opprettet" : "2026-12-02T10:38:54.775667",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.75706",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877bd9",
+    "navn" : "Kan jobbe i hele Norge",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb7-72a3-bb92-8eb5a1f52b57",
+      "opprettet" : "2026-12-02T10:38:54.775745",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.757242",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877bdc",
+    "navn" : "Kan ta alle typer arbeid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb7-72a3-bb92-8eb5a1f52b58",
+      "opprettet" : "2026-12-02T10:38:54.775833",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.757427",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877bde",
+    "navn" : "Villig til å bytte yrke",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb7-72a3-bb92-8eb5a1f52b59",
+      "opprettet" : "2026-12-02T10:38:54.775901",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.757648",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a75f",
+    "navn" : "Ønsket arbeidstid",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb7-72a3-bb92-8eb5a1f52b5a",
+      "opprettet" : "2026-12-02T10:38:54.775966",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 40.0,
+        "datatype" : "desimaltall"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.757787",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877be0",
+    "navn" : "Registrert som arbeidssøker",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb8-7012-87d4-3b2c675d76f3",
+      "opprettet" : "2026-12-02T10:38:54.776336",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.758036",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0e46-777e-becb-7a2e3472fd32" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9444-7a73-a458-0af81c034d85",
+    "navn" : "Har rett til ordinære dagpenger gjennom arbeidsforhold",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb8-7012-87d4-3b2c675d76f4",
+      "opprettet" : "2026-12-02T10:38:54.776413",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.758279",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9444-7a73-a458-0af81c034d86",
+    "navn" : "Skal permittering vurderes",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb8-7012-87d4-3b2c675d76f5",
+      "opprettet" : "2026-12-02T10:38:54.776476",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.75839",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9444-7a73-a458-0af81c034d87",
+    "navn" : "Forskutterte lønnsgarantimidler i form av dagpenger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb8-7012-87d4-3b2c675d76f6",
+      "opprettet" : "2026-12-02T10:38:54.776551",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.758513",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9444-7a73-a458-0af81c034d88",
+    "navn" : "Skal permittert fra fiskeindustrien vurderes",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb8-7012-87d4-3b2c675d76f7",
+      "opprettet" : "2026-12-02T10:38:54.776622",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.758636",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01948d3c-4bea-7802-9d18-5342a5e2be99",
+    "navn" : "Avtjent verneplikt",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eb8-7012-87d4-3b2c675d76f8",
+      "opprettet" : "2026-12-02T10:38:54.776698",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.758756",
+        "meldingId" : "c481dd40-9128-4521-96ba-89704b08cf15"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04245",
+    "navn" : "Brutto arbeidsinntekt",
+    "datatype" : "inntekt",
+    "perioder" : [ {
+      "id" : "01a2361f-0eba-7068-b9c1-8bf43903cea2",
+      "opprettet" : "2026-12-02T10:38:54.778881",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "01J677GHJRC2H08Q55DASFD0XX",
+        "datatype" : "tekst"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "FiltrerRelevanteInntekter"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b55" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194d105-bd54-7b2b-9dc6-6e6664951894",
+    "navn" : "Årsaken til permitteringen er godkjent",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ebd-76af-856b-db3c1fc77235",
+      "opprettet" : "2026-12-02T10:38:54.781505",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194d119-90b7-7416-a8b0-9e9cf3587d48",
+    "navn" : "Permitteringen er midlertidig driftsinnskrenkning eller driftsstans",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ebf-70f6-977d-435c64bec9b0",
+      "opprettet" : "2026-12-02T10:38:54.783449",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01a03e0b-1dfa-7832-8ec7-a82c549895b4",
+    "navn" : "Innenfor fritaksperioden for tap av arbeidsinntekt",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ec1-7630-86bb-ca3938b6788b",
+      "opprettet" : "2026-12-02T10:38:54.785076",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0195042d-918e-7fae-8fb7-7f38eed42710",
+    "navn" : "Lovfestet fritaksperiode under permittering",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0ec3-758d-a3b7-ac83d29b8616",
+      "opprettet" : "2026-12-02T10:38:54.78724",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 26,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01a02334-b6e7-7565-878c-2b1e1e99e286",
+    "navn" : "Antall dager som skal regnes som en uke ved permittering",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0ec5-7668-a455-80552987499c",
+      "opprettet" : "2026-12-02T10:38:54.789184",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 5,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9441-7d1b-a06a-6727543a141f",
+    "navn" : "Det er godkjent at bruker kun søker deltidsarbeid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ec7-75ac-b119-af5bb5521f24",
+      "opprettet" : "2026-12-02T10:38:54.791528",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b56" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877bda",
+    "navn" : "Det er godkjent at bruker kun søker arbeid lokalt",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ec9-73c7-918b-d16acda760f3",
+      "opprettet" : "2026-12-02T10:38:54.793439",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b57" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194929e-2036-7ac1-ada3-5cbe05a83f08",
+    "navn" : "Har helsemessige begrensninger og kan ikke ta alle typer arbeid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ecb-742d-b79b-e3d51a16897d",
+      "opprettet" : "2026-12-02T10:38:54.795235",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b58" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877bdf",
+    "navn" : "Oppfyller kravet til å ta ethvert arbeid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ecd-723c-98e8-bcc8ca61063c",
+      "opprettet" : "2026-12-02T10:38:54.79704",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b59" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a76d",
+    "navn" : "Villig til å jobbe minimum arbeidstid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ece-7060-b1be-f6a76b9e9a4f",
+      "opprettet" : "2026-12-02T10:38:54.798729",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnnEllerLik"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b5a", "01a2361f-0e60-731d-9d28-7036c41d55d8" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877be1",
+    "navn" : "Oppfyller kravet til å være registrert som arbeidssøker",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ed1-7023-aa96-af444bf4c7fc",
+      "opprettet" : "2026-12-02T10:38:54.801096",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Alle"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f3", "01a2361f-0e63-7685-aeb8-817999670c1e" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9444-7a73-a458-0af81c034d89",
+    "navn" : "Har rett til ordinære dagpenger uten arbeidsforhold",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ed2-76f8-a3eb-4f3391735a74",
+      "opprettet" : "2026-12-02T10:38:54.802978",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "IngenAv"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f4", "01a2361f-0eb8-7012-87d4-3b2c675d76f5", "01a2361f-0eb8-7012-87d4-3b2c675d76f6", "01a2361f-0eb8-7012-87d4-3b2c675d76f7" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01980cf4-9010-7bcf-b578-ca5a825d64ef",
+    "navn" : "Skal verneplikt vurderes",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ed5-754b-8ab5-d23914a0cf70",
+      "opprettet" : "2026-12-02T10:38:54.805305",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "ErSann"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f8" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01948d43-e218-76f1-b29b-7e604241d98a",
+    "navn" : "Oppfyller kravet til verneplikt",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ed7-7365-b1e1-804527a7b9a3",
+      "opprettet" : "2026-12-02T10:38:54.80707",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "ErSann"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f8" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04241",
+    "navn" : "Arbeidsinntekt siste 12 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0edb-711a-be75-eec2756d15ff",
+      "opprettet" : "2026-12-02T10:38:54.811561",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 500000,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SummerPeriode"
+        },
+        "opplysninger" : [ "01a2361f-0eba-7068-b9c1-8bf43903cea2" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f04242",
+    "navn" : "Arbeidsinntekt siste 36 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ede-71dd-8b27-7fd2cb6769a9",
+      "opprettet" : "2026-12-02T10:38:54.81403",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 500000,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SummerPeriode"
+        },
+        "opplysninger" : [ "01a2361f-0eba-7068-b9c1-8bf43903cea2" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194d111-db2f-7395-bcfb-959f245fd2a6",
+    "navn" : "Oppfyller kravet til permittering",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ee0-7495-8928-1515bf8a639d",
+      "opprettet" : "2026-12-02T10:38:54.816193",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Alle"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f5", "01a2361f-0ebd-76af-856b-db3c1fc77235", "01a2361f-0ebf-70f6-977d-435c64bec9b0", "01a2361f-0ec1-7630-86bb-ca3938b6788b" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01a01e28-0ad3-77e4-aaf5-e23392821cfb",
+    "navn" : "Dager med fritaksperiode under permittering",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0ee2-762d-a4ca-bd12b6232128",
+      "opprettet" : "2026-12-02T10:38:54.818165",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 130,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-0ec3-758d-a3b7-ac83d29b8616", "01a2361f-0ec5-7668-a455-80552987499c" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877bd8",
+    "navn" : "Oppfyller kravet til heltid- og deltidsarbeid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ee4-705b-a4bb-3fa6be19d0a3",
+      "opprettet" : "2026-12-02T10:38:54.820203",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b56", "01a2361f-0ec7-75ac-b119-af5bb5521f24" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877bdb",
+    "navn" : "Oppfyller kravet til mobilitet",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ee6-7168-a99a-50a84b30afe2",
+      "opprettet" : "2026-12-02T10:38:54.822727",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b57", "01a2361f-0ec9-73c7-918b-d16acda760f3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877bdd",
+    "navn" : "Oppfyller kravet til å være arbeidsfør",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ee8-7453-8116-780138f737a9",
+      "opprettet" : "2026-12-02T10:38:54.824886",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b58", "01a2361f-0ecb-742d-b79b-e3d51a16897d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9444-7a73-a458-0af81c034d8a",
+    "navn" : "Ordinære dagpenger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eea-7570-b6e6-465780af4316",
+      "opprettet" : "2026-12-02T10:38:54.826723",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f4", "01a2361f-0ed2-76f8-a3eb-4f3391735a74" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f0424a",
+    "navn" : "Arbeidsinntekt er over kravet for siste 12 måneder",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eec-7196-a3f8-687f372b2667",
+      "opprettet" : "2026-12-02T10:38:54.828991",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnnEllerLik"
+        },
+        "opplysninger" : [ "01a2361f-0edb-711a-be75-eec2756d15ff", "01a2361f-0e5b-752c-b56c-1046fccb36ca" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f0424b",
+    "navn" : "Arbeidsinntekt er over kravet for siste 36 måneder",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0eef-73ca-9c56-3c6e55f1f6b9",
+      "opprettet" : "2026-12-02T10:38:54.831192",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnnEllerLik"
+        },
+        "opplysninger" : [ "01a2361f-0ede-71dd-8b27-7fd2cb6769a9", "01a2361f-0e5d-7211-b2f6-ea60b6ad0b68" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01a02331-3f5b-7751-82f0-0fc520cc8983",
+    "navn" : "Dato permitteringen løper fra",
+    "datatype" : "dato",
+    "perioder" : [ {
+      "id" : "01a2361f-0ef1-733b-a052-c9cf117cc442",
+      "opprettet" : "2026-12-02T10:38:54.833181",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "2018-06-21",
+        "datatype" : "dato"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "FraOgMedForOpplysning"
+        },
+        "opplysninger" : [ "01a2361f-0ee0-7495-8928-1515bf8a639d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9442-707b-a6ee-e96c06877be2",
+    "navn" : "Reell arbeidssøker",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ef3-7658-ba74-3002af783b21",
+      "opprettet" : "2026-12-02T10:38:54.835121",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Alle"
+        },
+        "opplysninger" : [ "01a2361f-0ece-7060-b1be-f6a76b9e9a4f", "01a2361f-0ee4-705b-a4bb-3fa6be19d0a3", "01a2361f-0ee6-7168-a99a-50a84b30afe2", "01a2361f-0ee8-7453-8116-780138f737a9", "01a2361f-0ecd-723c-98e8-bcc8ca61063c" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9444-7a73-a458-0af81c034d8b",
+    "navn" : "Rettighetstype",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ef4-706e-b5b2-70a93fba2475",
+      "opprettet" : "2026-12-02T10:38:54.836885",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0eea-7570-b6e6-465780af4316", "01a2361f-0eb8-7012-87d4-3b2c675d76f5", "01a2361f-0eb8-7012-87d4-3b2c675d76f6", "01a2361f-0eb8-7012-87d4-3b2c675d76f7" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9413-77ce-92ec-d29700f0424c",
+    "navn" : "Oppfyller kravet til minsteinntekt",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0ef7-7249-a51a-01c80cc0c946",
+      "opprettet" : "2026-12-02T10:38:54.839053",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0eec-7196-a3f8-687f372b2667", "01a2361f-0eef-73ca-9c56-3c6e55f1f6b9" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943f-78d9-b874-00a4944c54f1",
+    "navn" : "Oppfyller vilkåret om å ikke motta andre fulle ytelser",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0efa-75a7-b956-3de5fc7cc8e9",
+      "opprettet" : "2026-12-02T10:38:54.842508",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9443-72b4-8b30-5f6cdb24d54c",
+    "navn" : "Bruker er medlem av folketrygden",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0efc-7155-b954-31ad3fb76531",
+      "opprettet" : "2026-12-02T10:38:54.844728",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d4",
+    "navn" : "Sykepenger dagsats",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0efe-762c-a4ee-f43eee77c4e5",
+      "opprettet" : "2026-12-02T10:38:54.846597",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d5",
+    "navn" : "Pleiepenger dagsats",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0f00-7511-ac9d-8cf9d7071d56",
+      "opprettet" : "2026-12-02T10:38:54.848161",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d6",
+    "navn" : "Omsorgspenger dagsats",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0f02-771b-9fd4-547670d66839",
+      "opprettet" : "2026-12-02T10:38:54.850552",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d7",
+    "navn" : "Opplæringspenger dagsats",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0f04-77f4-8dd6-1127eb46cc6e",
+      "opprettet" : "2026-12-02T10:38:54.852478",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d9",
+    "navn" : "Foreldrepenger dagsats",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0f06-7214-a5ab-0528843dda42",
+      "opprettet" : "2026-12-02T10:38:54.854163",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45da",
+    "navn" : "Svangerskapspenger dagsats",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0f07-747a-b1bb-70aad1db5b6b",
+      "opprettet" : "2026-12-02T10:38:54.855856",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-91df-746a-a8ac-4a6b2b30685d",
+    "navn" : "Brukeren deltar i streik eller er omfattet av lock-out",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f09-7728-ada3-f27103085712",
+      "opprettet" : "2026-12-02T10:38:54.857637",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-91df-746a-a8ac-4a6b2b30685e",
+    "navn" : "Brukeren er ledig ved samme bedrift eller arbeidsplass, og blir påvirket av utfallet",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f0b-7615-946d-ece2a1859cf8",
+      "opprettet" : "2026-12-02T10:38:54.859365",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a76b",
+    "navn" : "Ny arbeidstid per uke",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0f0f-74a9-ba6c-dfedfe2e5ba9",
+      "opprettet" : "2026-12-02T10:38:54.863847",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0.0,
+        "enhet" : "timer",
+        "datatype" : "desimaltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019522d6-846d-7173-a892-67f10016d8d2",
+    "navn" : "Ordinært krav til prosentvis tap av arbeidstid",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0f11-7162-8673-041b737f5af4",
+      "opprettet" : "2026-12-02T10:38:54.865863",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 50.0,
+        "enhet" : "prosent",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a767",
+    "navn" : "Beregnet vanlig arbeidstid per uke før tap",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0f13-71ec-ab57-54e37e123d2d",
+      "opprettet" : "2026-12-02T10:38:54.867682",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 37.5,
+        "enhet" : "timer",
+        "datatype" : "desimaltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0196b4a7-23b5-7b2c-aa95-e4167d900de8",
+    "navn" : "Arbeidstidsreduksjonen er ikke brukt tidligere i en full stønadsperiode",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f15-7477-93b2-0f8f0a947828",
+      "opprettet" : "2026-12-02T10:38:54.869525",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b527",
+    "navn" : "Deltar i arbeidsmarkedstiltak",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f17-77ad-abe5-21f696754e42",
+      "opprettet" : "2026-12-02T10:38:54.871533",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b528",
+    "navn" : "Deltar i opplæring for innvandrere",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f19-76ce-880a-da34e6e5736b",
+      "opprettet" : "2026-12-02T10:38:54.87362",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b529",
+    "navn" : "Deltar i grunnskoleopplæring, videregående opplæring og opplæring i grunnleggende ferdigheter",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f1b-7338-aa0b-242191bb4d16",
+      "opprettet" : "2026-12-02T10:38:54.875469",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b52a",
+    "navn" : "Deltar i høyere yrkesfaglig utdanning",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f1d-7768-9f87-5e4a61a69425",
+      "opprettet" : "2026-12-02T10:38:54.8779",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b52b",
+    "navn" : "Deltar i høyere utdanning",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f20-70f6-85e8-c6db32e9c87a",
+      "opprettet" : "2026-12-02T10:38:54.880066",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b52c",
+    "navn" : "Deltar på kurs mv",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f22-739d-a1e1-c98c215c9373",
+      "opprettet" : "2026-12-02T10:38:54.881999",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9443-72b4-8b30-5f6cdb24d54d",
+    "navn" : "Oppfyller kravet til medlemskap",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f24-76d6-9f61-d91b1577b4fd",
+      "opprettet" : "2026-12-02T10:38:54.884591",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "ErSann"
+        },
+        "opplysninger" : [ "01a2361f-0efc-7155-b954-31ad3fb76531" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-91df-746a-a8ac-4a6b2b30685f",
+    "navn" : "Brukeren er ikke påvirket av streik eller lock-out",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f26-72df-9df8-5c8dd26c981c",
+      "opprettet" : "2026-12-02T10:38:54.886489",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "IngenAv"
+        },
+        "opplysninger" : [ "01a2361f-0f09-7728-ada3-f27103085712", "01a2361f-0f0b-7615-946d-ece2a1859cf8" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a762",
+    "navn" : "Krav til prosentvis tap av arbeidstid",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0f28-75ca-adfe-36300fc63b21",
+      "opprettet" : "2026-12-02T10:38:54.888076",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 50.0,
+        "enhet" : "prosent",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f7", "01a2361f-0f11-7162-8673-041b737f5af4" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a764",
+    "navn" : "Beregningsregel: Arbeidstid siste 6 måneder",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f29-7308-808d-656d8e8f22ea",
+      "opprettet" : "2026-12-02T10:38:54.8896",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0f13-71ec-ab57-54e37e123d2d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a765",
+    "navn" : "Beregningsregel: Arbeidstid siste 12 måneder",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f2b-7311-ace1-ddb2f34b0ed2",
+      "opprettet" : "2026-12-02T10:38:54.891284",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0f13-71ec-ab57-54e37e123d2d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a766",
+    "navn" : "Beregningsregel: Arbeidstid siste 36 måneder",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f2c-707e-9752-dc4a54ffa501",
+      "opprettet" : "2026-12-02T10:38:54.892801",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0f13-71ec-ab57-54e37e123d2d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b523",
+    "navn" : "Godkjent unntak for utdanning eller opplæring?",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f2e-76ae-81fe-cc44c6200d75",
+      "opprettet" : "2026-12-02T10:38:54.894175",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0f17-77ad-abe5-21f696754e42", "01a2361f-0f19-76ce-880a-da34e6e5736b", "01a2361f-0f1b-7338-aa0b-242191bb4d16", "01a2361f-0f1d-7768-9f87-5e4a61a69425", "01a2361f-0f20-70f6-85e8-c6db32e9c87a", "01a2361f-0f22-739d-a1e1-c98c215c9373" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a763",
+    "navn" : "Beregningsregel: Tapt arbeidstid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f30-7643-ad22-5baa69c2ad04",
+      "opprettet" : "2026-12-02T10:38:54.896305",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0f29-7308-808d-656d8e8f22ea", "01a2361f-0f2b-7311-ace1-ddb2f34b0ed2", "01a2361f-0f2c-707e-9752-dc4a54ffa501" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0196ab10-0cff-7301-99d6-65be50a50201",
+    "navn" : "Bostedsland er Norge",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8d-75f3-8433-f015bf0cf942",
+      "opprettet" : "2026-12-02T10:38:54.989713",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.962591",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d1",
+    "navn" : "Uføretrygd etter lovens kapittel 12",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8d-75f3-8433-f015bf0cf943",
+      "opprettet" : "2026-12-02T10:38:54.989813",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.962767",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45cd",
+    "navn" : "Sykepenger etter lovens kapittel 8",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8d-75f3-8433-f015bf0cf944",
+      "opprettet" : "2026-12-02T10:38:54.989877",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.962872",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45ce",
+    "navn" : "Pleiepenger etter lovens kapittel 9",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8d-75f3-8433-f015bf0cf945",
+      "opprettet" : "2026-12-02T10:38:54.989933",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.962971",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45cf",
+    "navn" : "Omsorgspenger etter lovens kapittel 9",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8d-75f3-8433-f015bf0cf946",
+      "opprettet" : "2026-12-02T10:38:54.989987",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.96308",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d0",
+    "navn" : "Opplæringspenger etter lovens kapittel 9",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8e-7203-8c71-b4d7e99dbe6b",
+      "opprettet" : "2026-12-02T10:38:54.990043",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.963194",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d2",
+    "navn" : "Foreldrepenger etter lovens kapittel 14",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8e-7203-8c71-b4d7e99dbe6c",
+      "opprettet" : "2026-12-02T10:38:54.99028",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.963295",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d3",
+    "navn" : "Svangerskapspenger etter lovens kapittel 14",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8e-7203-8c71-b4d7e99dbe6d",
+      "opprettet" : "2026-12-02T10:38:54.990452",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.963396",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a75e",
+    "navn" : "Har krav på lønn fra arbeidsgiver",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8e-7203-8c71-b4d7e99dbe6e",
+      "opprettet" : "2026-12-02T10:38:54.990574",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.963481",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b522",
+    "navn" : "Brukeren er under utdanning eller opplæring",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8e-7203-8c71-b4d7e99dbe6f",
+      "opprettet" : "2026-12-02T10:38:54.990655",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.963591",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9447-7e36-a569-3e9f42bff9f6",
+    "navn" : "Bruker er utestengt fra dagpenger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f8e-7203-8c71-b4d7e99dbe70",
+      "opprettet" : "2026-12-02T10:38:54.990721",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:54.963694",
+        "meldingId" : "81cdc320-84ad-4969-9b88-00d378ddb233"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9443-72b4-8b30-5f6cdb24d549",
+    "navn" : "Bruker oppholder seg i Norge",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f90-7457-ae74-9482957a3251",
+      "opprettet" : "2026-12-02T10:38:54.992148",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "ErSann"
+        },
+        "opplysninger" : [ "01a2361f-0f8d-75f3-8433-f015bf0cf942" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0196afaf-afbd-7079-b2cf-3669ad9d86aa",
+    "navn" : "Uføretrygden er gitt med virkningstidspunkt i inneværende år eller innenfor de to siste kalenderår",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f92-7728-b154-8d3b2ebe081e",
+      "opprettet" : "2026-12-02T10:38:54.994234",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "ErSann"
+        },
+        "opplysninger" : [ "01a2361f-0f8d-75f3-8433-f015bf0cf943" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01a03e0b-1dfa-755c-9139-297e3db68a6d",
+    "navn" : "Har ikke krav på lønn fra arbeidsgiver",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f94-77cd-9db1-5e78b4ba4dc8",
+      "opprettet" : "2026-12-02T10:38:54.996069",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "IngenAv"
+        },
+        "opplysninger" : [ "01a2361f-0f8e-7203-8c71-b4d7e99dbe6e" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b524",
+    "navn" : "Har svart ja på spørsmål om utdanning eller opplæring",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f96-745a-a8e4-15d32abf24f0",
+      "opprettet" : "2026-12-02T10:38:54.998351",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "ErSann"
+        },
+        "opplysninger" : [ "01a2361f-0f8e-7203-8c71-b4d7e99dbe6f" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b525",
+    "navn" : "Har svart nei på spørsmål om utdanning eller opplæring",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f98-729c-bdb2-7a01233dc53b",
+      "opprettet" : "2026-12-02T10:38:55.000717",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "ErUsann"
+        },
+        "opplysninger" : [ "01a2361f-0f8e-7203-8c71-b4d7e99dbe6f" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9447-7e36-a569-3e9f42bff9f7",
+    "navn" : "Oppfyller krav til ikke utestengt",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f9a-72b0-aeee-24545fb5acd3",
+      "opprettet" : "2026-12-02T10:38:55.00244",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "IngenAv"
+        },
+        "opplysninger" : [ "01a2361f-0f8e-7203-8c71-b4d7e99dbe70" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9443-72b4-8b30-5f6cdb24d54a",
+    "navn" : "Oppfyller unntak for opphold i Norge",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0f9c-7319-8024-86aa798e4bb0",
+      "opprettet" : "2026-12-02T10:38:55.004417",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Utgangspunkt"
+        },
+        "opplysninger" : [ "01a2361f-0f90-7457-ae74-9482957a3251" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0196afc0-6807-7fa3-83e4-cf7f621f3a7e",
+    "navn" : "Sum hvis Uføre ikke skal samordnes",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0f9e-74d0-9c14-d1b596608a88",
+      "opprettet" : "2026-12-02T10:38:55.006695",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9434-79e8-a64d-1a23cc5d86ea",
+    "navn" : "Medlem har reduserte ytelser fra folketrygden (Samordning)",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fa0-75a4-a492-a028bace8d5f",
+      "opprettet" : "2026-12-02T10:38:55.00856",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0f8d-75f3-8433-f015bf0cf944", "01a2361f-0f8d-75f3-8433-f015bf0cf945", "01a2361f-0f8d-75f3-8433-f015bf0cf946", "01a2361f-0f8e-7203-8c71-b4d7e99dbe6b", "01a2361f-0f92-7728-b154-8d3b2ebe081e", "01a2361f-0f8e-7203-8c71-b4d7e99dbe6c", "01a2361f-0f8e-7203-8c71-b4d7e99dbe6d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a761",
+    "navn" : "Oppfyller vilkåret til tap av arbeidsinntekt",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fa2-7165-879b-5fdf0157a552",
+      "opprettet" : "2026-12-02T10:38:55.010857",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f5", "01a2361f-0ec1-7630-86bb-ca3938b6788b", "01a2361f-0f94-77cd-9db1-5e78b4ba4dc8" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b526",
+    "navn" : "Oppfyller kravet på unntak for utdanning eller opplæring",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fa4-7662-84ab-77055082836c",
+      "opprettet" : "2026-12-02T10:38:55.012308",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Alle"
+        },
+        "opplysninger" : [ "01a2361f-0f96-745a-a8e4-15d32abf24f0", "01a2361f-0f2e-76ae-81fe-cc44c6200d75" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9443-72b4-8b30-5f6cdb24d54b",
+    "navn" : "Oppfyller kravet til opphold i Norge eller unntak",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fa6-76fb-923c-15d5cad38024",
+      "opprettet" : "2026-12-02T10:38:55.014104",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0f90-7457-ae74-9482957a3251", "01a2361f-0f9c-7319-8024-86aa798e4bb0" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9445-734c-a7ee-045edf29b52d",
+    "navn" : "Oppfyller krav til utdanning eller opplæring",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fa9-74af-a744-986f65dca5f2",
+      "opprettet" : "2026-12-02T10:38:55.017689",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-0fa4-7662-84ab-77055082836c", "01a2361f-0f98-729c-bdb2-7a01233dc53b" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9443-72b4-8b30-5f6cdb24d54e",
+    "navn" : "Kravet til opphold i Norge er oppfylt",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fac-756e-bda5-33206b52884c",
+      "opprettet" : "2026-12-02T10:38:55.020048",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Alle"
+        },
+        "opplysninger" : [ "01a2361f-0fa6-76fb-923c-15d5cad38024", "01a2361f-0f24-76d6-9f61-d91b1577b4fd" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9433-70e9-a85b-c246150c45d8",
+    "navn" : "Uføre dagsats",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fae-7019-8730-3750cbdaffa3",
+      "opprettet" : "2026-12-02T10:38:55.022019",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-940f-7af9-9387-052e028b29ee",
+    "navn" : "Grunnbeløp for grunnlag",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fb1-734e-a9f6-c0d39eaea96a",
+      "opprettet" : "2026-12-02T10:38:55.025467",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 96883,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-940f-7af9-9387-052e028b29ed",
+    "navn" : "Tellende inntekt",
+    "datatype" : "inntekt",
+    "perioder" : [ {
+      "id" : "01a2361f-0fb3-7100-a937-e85578489284",
+      "opprettet" : "2026-12-02T10:38:55.027896",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "01J677GHJRC2H08Q55DASFD0XX",
+        "datatype" : "tekst"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "FiltrerRelevanteInntekter"
+        },
+        "opplysninger" : [ "01a2361f-0eb7-72a3-bb92-8eb5a1f52b55" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10ca7",
+    "navn" : "Faktor for maksimalt mulig grunnlag",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fb5-762b-9aaa-42c3c51e4992",
+      "opprettet" : "2026-12-02T10:38:55.02979",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 6.0,
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10ca9",
+    "navn" : "Antall år i 36 måneder",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fb7-7015-bd6b-15207bf9c4f3",
+      "opprettet" : "2026-12-02T10:38:55.031792",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 3.0,
+        "enhet" : "år",
+        "datatype" : "desimaltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a23e",
+    "navn" : "Faktor for utregning av dagsats etter dagpengegrunnlaget",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fba-72a0-bfda-6ae9df13a2e6",
+      "opprettet" : "2026-12-02T10:38:55.03411",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0.0024,
+        "enhet" : "G",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a23d",
+    "navn" : "Barnetilleggets størrelse i kroner per dag for hvert barn",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fbc-7672-b5aa-83a5d099579a",
+      "opprettet" : "2026-12-02T10:38:55.036645",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 17,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a246",
+    "navn" : "90% av grunnlag for dagpenger",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fbe-7175-a0bc-ea82cae4e073",
+      "opprettet" : "2026-12-02T10:38:55.038202",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0.9,
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a247",
+    "navn" : "Antall arbeidsdager per år",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fc0-755e-9b24-ac44e240cdf4",
+      "opprettet" : "2026-12-02T10:38:55.040081",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 260,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0196afbf-e32d-775a-ad10-f476e26dcb6f",
+    "navn" : "Uførebeløp som skal samordnes",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fc2-732f-9fa7-b73926610077",
+      "opprettet" : "2026-12-02T10:38:55.042077",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-0f92-7728-b154-8d3b2ebe081e", "01a2361f-0fae-7019-8730-3750cbdaffa3", "01a2361f-0f9e-74d0-9c14-d1b596608a88" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a249",
+    "navn" : "Antall arbeidsdager per uke",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fc3-751f-912f-e71b5ae4b6d3",
+      "opprettet" : "2026-12-02T10:38:55.04387",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 5,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a2b",
+    "navn" : "Hvor mange prosent av G skal brukes som terskel ved samordning",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fc5-77e5-b056-51e30862874b",
+      "opprettet" : "2026-12-02T10:38:55.045806",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0.03,
+        "enhet" : "prosent",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e7",
+    "navn" : "Pensjon fra en offentlig tjenestepensjonsordning beløp",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fc7-7633-9e00-4c8732bbf500",
+      "opprettet" : "2026-12-02T10:38:55.047408",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e8",
+    "navn" : "Uførepensjon fra offentlig pensjonsordning beløp",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fc9-765d-98f2-d31ef0bc0af0",
+      "opprettet" : "2026-12-02T10:38:55.049165",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a26",
+    "navn" : "Vartpenger beløp",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fcb-7394-982e-29aa13295e8f",
+      "opprettet" : "2026-12-02T10:38:55.051413",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a27",
+    "navn" : "Ventelønn beløp",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fcc-72d9-a8b2-b4b1259b3d0e",
+      "opprettet" : "2026-12-02T10:38:55.052991",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a28",
+    "navn" : "Etterlønn beløp",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fce-7763-b473-ee80aba70c05",
+      "opprettet" : "2026-12-02T10:38:55.054557",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a29",
+    "navn" : "Garantilott fra Garantikassen for fiskere beløp",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0fd0-75f5-b2d0-31e94ba8e79e",
+      "opprettet" : "2026-12-02T10:38:55.056347",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f1544f",
+    "navn" : "Terskelfaktor for 12 måneder",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fd1-7734-81ac-8f19ee1ea28f",
+      "opprettet" : "2026-12-02T10:38:55.057951",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 2.0,
+        "enhet" : "G",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15450",
+    "navn" : "Terskelfaktor for 36 måneder",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fd3-757c-afb6-dcc78c7efd3c",
+      "opprettet" : "2026-12-02T10:38:55.059659",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 2.0,
+        "enhet" : "G",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15449",
+    "navn" : "Antall dager som skal regnes med i hver uke",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fd5-7610-a7ae-e0bd3ca76581",
+      "opprettet" : "2026-12-02T10:38:55.061898",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 5,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943f-78d9-b874-00a4944c54f0",
+    "navn" : "Antall dagsats for egenandel",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fd7-7669-91b1-955d2fba33ae",
+      "opprettet" : "2026-12-02T10:38:55.063763",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 3.0,
+        "enhet" : "dager",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e1",
+    "navn" : "Mottar pensjon fra en offentlig tjenestepensjonsordning",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fd9-7590-88fb-255e9d6b4822",
+      "opprettet" : "2026-12-02T10:38:55.065442",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e2",
+    "navn" : "Mottar redusert uførepensjon fra offentlig pensjonsordning",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fdb-76e2-b01b-c0bb93f437bd",
+      "opprettet" : "2026-12-02T10:38:55.067062",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e3",
+    "navn" : "Mottar vartpenger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fdc-7030-a92e-65eb8bdc4acd",
+      "opprettet" : "2026-12-02T10:38:55.068747",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e4",
+    "navn" : "Mottar ventelønn",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fde-73ca-a7c1-1b8886377529",
+      "opprettet" : "2026-12-02T10:38:55.070546",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e5",
+    "navn" : "Mottar etterlønn",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fe0-7056-adb9-8adb6308ddff",
+      "opprettet" : "2026-12-02T10:38:55.072134",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e6",
+    "navn" : "Mottar garantilott fra Garantikassen for fiskere.",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fe1-7284-be54-3114706133e6",
+      "opprettet" : "2026-12-02T10:38:55.073904",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019e82fc-04e7-7f8d-bd52-6a7041ebb15f",
+    "navn" : "Er ilagt sanksjonsperiode ved selvforskyldt arbeidsløshet",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0fe4-777d-8738-c2b34252e1e9",
+      "opprettet" : "2026-12-02T10:38:55.076294",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a768",
+    "navn" : "Maksimal vanlig arbeidstid",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fe6-7574-aa7c-80602be9e1e5",
+      "opprettet" : "2026-12-02T10:38:55.078747",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 40.0,
+        "enhet" : "timer",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9434-79e8-a64d-1a23cc5d86ed",
+    "navn" : "Antall timer arbeidstiden skal samordnes mot",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-0fe9-7576-85ae-c9176a140ba7",
+      "opprettet" : "2026-12-02T10:38:55.08145",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0.0,
+        "enhet" : "timer",
+        "datatype" : "desimaltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019df9b1-7052-72e9-9232-547f7cb6ba60",
+    "navn" : "Er ilagt tidsbegrenset bortfall av dagpenger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-0feb-7035-a392-57e43f789766",
+      "opprettet" : "2026-12-02T10:38:55.083749",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-940f-7af9-9387-052e028b29ec",
+    "navn" : "Oppjustert inntekt",
+    "datatype" : "inntekt",
+    "perioder" : [ {
+      "id" : "01a2361f-0fee-7353-b2c7-f23f38231154",
+      "opprettet" : "2026-12-02T10:38:55.086951",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "01J677GHJRC2H08Q55DASFD0XX",
+        "datatype" : "tekst"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppjuster"
+        },
+        "opplysninger" : [ "01a2361f-0fb1-734e-a9f6-c0d39eaea96a", "01a2361f-0fb3-7100-a937-e85578489284" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10ca8",
+    "navn" : "6 ganger grunnbeløp",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ff1-7557-a0cc-9ce0ba0205eb",
+      "opprettet" : "2026-12-02T10:38:55.089115",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 581298,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-0fb1-734e-a9f6-c0d39eaea96a", "01a2361f-0fb5-762b-9aaa-42c3c51e4992" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cad",
+    "navn" : "Utbetalt inntekt periode 1",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ff3-769c-b8cf-7dae07325ae5",
+      "opprettet" : "2026-12-02T10:38:55.091267",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 500000,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SummerPeriode"
+        },
+        "opplysninger" : [ "01a2361f-0fb3-7100-a937-e85578489284" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cae",
+    "navn" : "Utbetalt inntekt periode 2",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ff5-7046-b2a6-2163545b16aa",
+      "opprettet" : "2026-12-02T10:38:55.093109",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SummerPeriode"
+        },
+        "opplysninger" : [ "01a2361f-0fb3-7100-a937-e85578489284" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10caf",
+    "navn" : "Utbetalt inntekt periode 3",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ff6-73dd-8a3f-9bbe55a7774e",
+      "opprettet" : "2026-12-02T10:38:55.094494",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SummerPeriode"
+        },
+        "opplysninger" : [ "01a2361f-0fb3-7100-a937-e85578489284" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9434-79e8-a64d-1a23cc5d86e9",
+    "navn" : "Sum andre ytelser",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ff8-74d5-a3be-cf09ddbdf48c",
+      "opprettet" : "2026-12-02T10:38:55.096373",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Addisjon"
+        },
+        "opplysninger" : [ "01a2361f-0efe-762c-a4ee-f43eee77c4e5", "01a2361f-0f00-7511-ac9d-8cf9d7071d56", "01a2361f-0f02-771b-9fd4-547670d66839", "01a2361f-0f04-77f4-8dd6-1127eb46cc6e", "01a2361f-0fc2-732f-9fa7-b73926610077", "01a2361f-0f06-7214-a5ab-0528843dda42", "01a2361f-0f07-747a-b1bb-70aad1db5b6b" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a2c",
+    "navn" : "Beløp tilsvarende nedre terskel av G",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ffa-7311-9b56-cf0491507d3a",
+      "opprettet" : "2026-12-02T10:38:55.098067",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 2906.49,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-0fb1-734e-a9f6-c0d39eaea96a", "01a2361f-0fc5-77e5-b056-51e30862874b" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a2e",
+    "navn" : "Sum av ytelser utenfor folketrygden",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ffc-738c-b439-5c20490b1168",
+      "opprettet" : "2026-12-02T10:38:55.100063",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SumAv"
+        },
+        "opplysninger" : [ "01a2361f-0fc7-7633-9e00-4c8732bbf500", "01a2361f-0fc9-765d-98f2-d31ef0bc0af0", "01a2361f-0fcb-7394-982e-29aa13295e8f", "01a2361f-0fcc-72d9-a8b2-b4b1259b3d0e", "01a2361f-0fce-7763-b473-ee80aba70c05", "01a2361f-0fd0-75f5-b2d0-31e94ba8e79e" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f1544c",
+    "navn" : "Terskel for 12 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-0ffe-7072-81a0-0cb2c62243e0",
+      "opprettet" : "2026-12-02T10:38:55.102024",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 193766,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-0e3d-7126-b95b-b3ba1ae957b0", "01a2361f-0fd1-7734-81ac-8f19ee1ea28f" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15451",
+    "navn" : "Snittinntekt siste 36 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1000-753d-901c-fb9b39ca3d93",
+      "opprettet" : "2026-12-02T10:38:55.104254",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 166666.66666666666,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Divisjon"
+        },
+        "opplysninger" : [ "01a2361f-0ede-71dd-8b27-7fd2cb6769a9", "01a2361f-0fb7-7015-bd6b-15207bf9c4f3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f1544d",
+    "navn" : "Terskel for 36 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1002-73e4-9b43-64f82f1901b3",
+      "opprettet" : "2026-12-02T10:38:55.106614",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 193766,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-0e3d-7126-b95b-b3ba1ae957b0", "01a2361f-0fd3-757c-afb6-dcc78c7efd3c" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "f13a07fe-0e18-4a3c-bd93-1e4d03d4fee9",
+    "navn" : "Ingen dager med sanksjon",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1004-73f8-a510-d0bab0522729",
+      "opprettet" : "2026-12-02T10:38:55.108457",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9434-79e8-a64d-1a23cc5d86ee",
+    "navn" : "Samordnet fastsatt arbeidstid",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1006-724f-b294-fec9fcb98190",
+      "opprettet" : "2026-12-02T10:38:55.110193",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 37.5,
+        "enhet" : "timer",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Substraksjon"
+        },
+        "opplysninger" : [ "01a2361f-0f13-71ec-ab57-54e37e123d2d", "01a2361f-0fe9-7576-85ae-c9176a140ba7" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "956a3057-d81c-42b0-bc49-156098556d7e",
+    "navn" : "Ingen dager med tidsbegrenset bortfall",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1008-7570-be81-e64702bd4bbf",
+      "opprettet" : "2026-12-02T10:38:55.112159",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb0",
+    "navn" : "Inntektperiode 1",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-100a-75f9-87da-d47276038d7d",
+      "opprettet" : "2026-12-02T10:38:55.114489",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 517349.4670739261,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SummerPeriode"
+        },
+        "opplysninger" : [ "01a2361f-0fee-7353-b2c7-f23f38231154" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb1",
+    "navn" : "Inntektperiode 2",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-100c-7044-bd09-ef2b8f98a3e8",
+      "opprettet" : "2026-12-02T10:38:55.116596",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SummerPeriode"
+        },
+        "opplysninger" : [ "01a2361f-0fee-7353-b2c7-f23f38231154" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb2",
+    "navn" : "Inntektperiode 3",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-100e-728c-bd4a-e0ca21e9848e",
+      "opprettet" : "2026-12-02T10:38:55.118608",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SummerPeriode"
+        },
+        "opplysninger" : [ "01a2361f-0fee-7353-b2c7-f23f38231154" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15454",
+    "navn" : "Over terskel for 12 måneder",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1010-76ae-9750-b7a29679399d",
+      "opprettet" : "2026-12-02T10:38:55.120423",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnnEllerLik"
+        },
+        "opplysninger" : [ "01a2361f-0edb-711a-be75-eec2756d15ff", "01a2361f-0ffe-7072-81a0-0cb2c62243e0" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15455",
+    "navn" : "Over terskel for 36 måneder",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1011-75d2-bdd9-e98a6d3b3c14",
+      "opprettet" : "2026-12-02T10:38:55.121807",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnnEllerLik"
+        },
+        "opplysninger" : [ "01a2361f-1000-753d-901c-fb9b39ca3d93", "01a2361f-1002-73e4-9b43-64f82f1901b3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10caa",
+    "navn" : "Inntekt etter avkortning og oppjustering siste 12 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1016-745a-a3a8-5441cf379d9c",
+      "opprettet" : "2026-12-02T10:38:55.126567",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 517349.4670739261,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "MinstAv"
+        },
+        "opplysninger" : [ "01a2361f-100a-75f9-87da-d47276038d7d", "01a2361f-0ff1-7557-a0cc-9ce0ba0205eb" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb3",
+    "navn" : "Avkortet inntektperiode 1",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1018-744c-a780-70184148d1c3",
+      "opprettet" : "2026-12-02T10:38:55.128653",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 517349.4670739261,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "MinstAv"
+        },
+        "opplysninger" : [ "01a2361f-100a-75f9-87da-d47276038d7d", "01a2361f-0ff1-7557-a0cc-9ce0ba0205eb" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb4",
+    "navn" : "Avkortet inntektperiode 2",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-101a-7710-96de-da8581bc719c",
+      "opprettet" : "2026-12-02T10:38:55.130714",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "MinstAv"
+        },
+        "opplysninger" : [ "01a2361f-100c-7044-bd09-ef2b8f98a3e8", "01a2361f-0ff1-7557-a0cc-9ce0ba0205eb" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb5",
+    "navn" : "Avkortet inntektperiode 3",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-101c-75ea-b15e-15c0838dc171",
+      "opprettet" : "2026-12-02T10:38:55.132527",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "MinstAv"
+        },
+        "opplysninger" : [ "01a2361f-100e-728c-bd4a-e0ca21e9848e", "01a2361f-0ff1-7557-a0cc-9ce0ba0205eb" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb6",
+    "navn" : "Har avkortet grunnlaget i periode 1",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-101e-715c-b10b-5e0bd75794ae",
+      "opprettet" : "2026-12-02T10:38:55.134353",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnn"
+        },
+        "opplysninger" : [ "01a2361f-100a-75f9-87da-d47276038d7d", "01a2361f-0ff1-7557-a0cc-9ce0ba0205eb" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb7",
+    "navn" : "Har avkortet grunnlaget i periode 2",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-101f-76fc-9730-fa9e6e73136e",
+      "opprettet" : "2026-12-02T10:38:55.135739",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnn"
+        },
+        "opplysninger" : [ "01a2361f-100c-7044-bd09-ef2b8f98a3e8", "01a2361f-0ff1-7557-a0cc-9ce0ba0205eb" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb8",
+    "navn" : "Har avkortet grunnlaget i periode 3",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1021-725a-960d-9d874fc28477",
+      "opprettet" : "2026-12-02T10:38:55.137366",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnn"
+        },
+        "opplysninger" : [ "01a2361f-100e-728c-bd4a-e0ca21e9848e", "01a2361f-0ff1-7557-a0cc-9ce0ba0205eb" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f1544b",
+    "navn" : "Lang dagpengeperiode",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1022-73dd-8ef3-05c79d1ec4f2",
+      "opprettet" : "2026-12-02T10:38:55.138846",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 104,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f1544a",
+    "navn" : "Kort dagpengeperiode",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1025-7004-a779-d372f97f8787",
+      "opprettet" : "2026-12-02T10:38:55.14104",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 52,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019e82fd-f97c-7395-be5c-7de504871871",
+    "navn" : "Antall uker med sanksjon",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1026-7432-b33f-53b70a7d894a",
+      "opprettet" : "2026-12-02T10:38:55.142987",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 18,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019e8300-20f7-7cba-b8dc-7bebfd86dcf3",
+    "navn" : "Antall uker med tidsbegrenset bortfall",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1028-7574-99a0-12fae74fd750",
+      "opprettet" : "2026-12-02T10:38:55.144785",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 18,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cab",
+    "navn" : "Inntekt siste 36 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-102b-74a3-b284-7335b0da906c",
+      "opprettet" : "2026-12-02T10:38:55.147104",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 517349.4670739261,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SumAv"
+        },
+        "opplysninger" : [ "01a2361f-1018-744c-a780-70184148d1c3", "01a2361f-101a-7710-96de-da8581bc719c", "01a2361f-101c-75ea-b15e-15c0838dc171" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cb9",
+    "navn" : "Har avkortet grunnlag",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-102c-73de-8521-e58d77c08102",
+      "opprettet" : "2026-12-02T10:38:55.148756",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-101e-715c-b10b-5e0bd75794ae", "01a2361f-101f-76fc-9730-fa9e6e73136e", "01a2361f-1021-725a-960d-9d874fc28477" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15452",
+    "navn" : "Stønadsuker ved siste 12 måneder",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-102f-77c1-8d7e-aad50fdbc027",
+      "opprettet" : "2026-12-02T10:38:55.151285",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 104,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-1010-76ae-9750-b7a29679399d", "01a2361f-1022-73dd-8ef3-05c79d1ec4f2", "01a2361f-1025-7004-a779-d372f97f8787" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15453",
+    "navn" : "Stønadsuker ved siste 36 måneder",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1031-7433-96b5-08edb0e5c76a",
+      "opprettet" : "2026-12-02T10:38:55.15334",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 52,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-1011-75d2-bdd9-e98a6d3b3c14", "01a2361f-1022-73dd-8ef3-05c79d1ec4f2", "01a2361f-1025-7004-a779-d372f97f8787" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "136aeb82-2081-4dde-b443-77bd253f9c0e",
+    "navn" : "Beregnet antall dager med sanksjon",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1033-7423-bc5a-762ecbcaac48",
+      "opprettet" : "2026-12-02T10:38:55.155072",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 90,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-1026-7432-b33f-53b70a7d894a", "01a2361f-0fd5-7610-a7ae-e0bd3ca76581" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "022adcbd-aae7-482d-9259-1799cb1f9fbe",
+    "navn" : "Beregnet antall dager med tidsbegrenset bortfall",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1034-70e1-abfc-d95b837f52e2",
+      "opprettet" : "2026-12-02T10:38:55.156821",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 90,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-1028-7574-99a0-12fae74fd750", "01a2361f-0fd5-7610-a7ae-e0bd3ca76581" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cac",
+    "navn" : "Gjennomsnittlig inntekt etter avkortning og oppjustering siste 36 måneder",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1037-75f7-b886-966e6d3b3433",
+      "opprettet" : "2026-12-02T10:38:55.159253",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 172449.82235797538,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Divisjon"
+        },
+        "opplysninger" : [ "01a2361f-102b-74a3-b284-7335b0da906c", "01a2361f-0fb7-7015-bd6b-15207bf9c4f3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15456",
+    "navn" : "Antall stønadsuker",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1039-74a9-adec-2edc90f26764",
+      "opprettet" : "2026-12-02T10:38:55.161481",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 104,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HøyesteAv"
+        },
+        "opplysninger" : [ "01a2361f-102f-77c1-8d7e-aad50fdbc027", "01a2361f-1031-7433-96b5-08edb0e5c76a" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019e82fc-bdd6-77d8-a2bc-4bd7f1d46b25",
+    "navn" : "Antall dager med sanksjon",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-103b-712d-91dd-26f52af918b2",
+      "opprettet" : "2026-12-02T10:38:55.163176",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-0fe4-777d-8738-c2b34252e1e9", "01a2361f-1033-7423-bc5a-762ecbcaac48", "01a2361f-1004-73f8-a510-d0bab0522729" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019df7d6-5156-7785-a6fd-54f5af1244be",
+    "navn" : "Antall dager med tidsbegrenset bortfall",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-103c-7056-a854-1d3b3000e91d",
+      "opprettet" : "2026-12-02T10:38:55.164415",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-0feb-7035-a392-57e43f789766", "01a2361f-1034-70e1-abfc-d95b837f52e2", "01a2361f-1008-7570-be81-e64702bd4bbf" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cbb",
+    "navn" : "Uavrundet grunnlag",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-103e-772b-a029-299f130fefa4",
+      "opprettet" : "2026-12-02T10:38:55.166477",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 517349.4670739261,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HøyesteAv"
+        },
+        "opplysninger" : [ "01a2361f-1016-745a-a3a8-5441cf379d9c", "01a2361f-1037-75f7-b886-966e6d3b3433" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cbc",
+    "navn" : "Grunnlag ved ordinære dagpenger",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1044-7226-a854-1078d4d4432f",
+      "opprettet" : "2026-12-02T10:38:55.172186",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 517349,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Avrund"
+        },
+        "opplysninger" : [ "01a2361f-103e-772b-a029-299f130fefa4" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cba",
+    "navn" : "Brukt beregningsregel",
+    "datatype" : "tekst",
+    "perioder" : [ {
+      "id" : "01a2361f-1045-75c5-a820-fda8900940d9",
+      "opprettet" : "2026-12-02T10:38:55.173828",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : "Inntekt etter avkortning og oppjustering siste 12 måneder",
+        "datatype" : "tekst"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Brukt"
+        },
+        "opplysninger" : [ "01a2361f-103e-772b-a029-299f130fefa4" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15458",
+    "navn" : "Stønadsuker når kravet til minste arbeidsinntekt ikke er oppfylt",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1047-75a5-af20-eef1315ed348",
+      "opprettet" : "2026-12-02T10:38:55.175603",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Oppslag"
+        },
+        "opplysninger" : [ "01a2361f-0dde-7714-9e2f-6c084643de9d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9421-766c-9dc6-41fe6c9a1e03",
+    "navn" : "Grunnlag for verneplikt hvis kravet er oppfylt",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1049-742f-81bc-8730888f0548",
+      "opprettet" : "2026-12-02T10:38:55.177829",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 517349,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-0ed5-754b-8ab5-d23914a0cf70", "01a2361f-1044-7226-a854-1078d4d4432f" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15459",
+    "navn" : "Antall stønadsuker (stønadsperiode)",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-104b-7779-9e85-1bb7ef53d0ec",
+      "opprettet" : "2026-12-02T10:38:55.179754",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 104,
+        "enhet" : "uker",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-0ef7-7249-a51a-01c80cc0c946", "01a2361f-1039-74a9-adec-2edc90f26764", "01a2361f-1047-75a5-af20-eef1315ed348" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9410-7481-b263-4606fdd10cbd",
+    "navn" : "Dagpengegrunnlag",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-104e-7761-a9af-92eca12bd7cd",
+      "opprettet" : "2026-12-02T10:38:55.182714",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 517349,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HøyesteAvHvisHøyere"
+        },
+        "opplysninger" : [ "01a2361f-1044-7226-a854-1078d4d4432f", "01a2361f-1049-742f-81bc-8730888f0548" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9421-766c-9dc6-41fe6c9a1e05",
+    "navn" : "Grunnlaget for verneplikt er høyere enn dagpengegrunnlaget",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1050-7618-ad07-1262b8c0927a",
+      "opprettet" : "2026-12-02T10:38:55.184384",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnn"
+        },
+        "opplysninger" : [ "01a2361f-1049-742f-81bc-8730888f0548", "01a2361f-1044-7226-a854-1078d4d4432f" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943d-77a7-969c-147999f15457",
+    "navn" : "Antall stønadsdager",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1052-720d-962f-dc6a4b2c0230",
+      "opprettet" : "2026-12-02T10:38:55.186125",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 520,
+        "enhet" : "dager",
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-104b-7779-9e85-1bb7ef53d0ec", "01a2361f-0fd5-7610-a7ae-e0bd3ca76581" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a23f",
+    "navn" : "Dagsats uten barnetillegg før samordning",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1054-7343-8c42-21f9bdd02b02",
+      "opprettet" : "2026-12-02T10:38:55.188423",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1241.6376,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-104e-7761-a9af-92eca12bd7cd", "01a2361f-0fba-72a0-bfda-6ae9df13a2e6" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a248",
+    "navn" : "Maksimalt mulig grunnlag avgrenset til 90% av dagpengegrunnlaget",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1056-74d4-97c1-b64a28ac7cc9",
+      "opprettet" : "2026-12-02T10:38:55.190535",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 465614.1,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-104e-7761-a9af-92eca12bd7cd", "01a2361f-0fbe-7175-a0bc-ea82cae4e073" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01a19ba4-7872-7338-8663-f88d45b351bf",
+    "navn" : "Har gjenstående periode av dagpenger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1058-7731-8d74-cc135b5d0988",
+      "opprettet" : "2026-12-02T10:38:55.192206",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a76c",
+    "navn" : "Fastsatt vanlig arbeidstid etter ordinær eller verneplikt",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1059-7228-9a5c-d1d0ac76ef5d",
+      "opprettet" : "2026-12-02T10:38:55.193585",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 37.5,
+        "enhet" : "timer",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-1050-7618-ad07-1262b8c0927a", "01a2361f-0f13-71ec-ab57-54e37e123d2d" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a241",
+    "navn" : "Avrundet dagsats uten barnetillegg før samordning",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-105d-72f4-b3e8-f34194043d69",
+      "opprettet" : "2026-12-02T10:38:55.197952",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1242,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Avrund"
+        },
+        "opplysninger" : [ "01a2361f-1054-7343-8c42-21f9bdd02b02" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a24a",
+    "navn" : "Maksimal mulig dagsats avgrenset til 90% av dagpengegrunnlaget",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1061-728a-9d5e-6d2d8825d07b",
+      "opprettet" : "2026-12-02T10:38:55.201018",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1790.8234615384615,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Divisjon"
+        },
+        "opplysninger" : [ "01a2361f-1056-74d4-97c1-b64a28ac7cc9", "01a2361f-0fc0-755e-9b24-ac44e240cdf4" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a76a",
+    "navn" : "Fastsatt arbeidstid per uke før tap",
+    "datatype" : "desimaltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1062-7755-870f-9db3416dc7c0",
+      "opprettet" : "2026-12-02T10:38:55.202822",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 37.5,
+        "enhet" : "timer",
+        "datatype" : "desimaltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "MinstAv"
+        },
+        "opplysninger" : [ "01a2361f-0fe6-7574-aa7c-80602be9e1e5", "01a2361f-1059-7228-9a5c-d1d0ac76ef5d", "01a2361f-1006-724f-b294-fec9fcb98190", "01a2361f-0eb7-72a3-bb92-8eb5a1f52b5a" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a24b",
+    "navn" : "Avrundet maksimal mulig dagsats avgrenset til 90% av dagpengegrunnlaget",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1064-74c6-ab38-796cc00c6ad2",
+      "opprettet" : "2026-12-02T10:38:55.204711",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1791,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Avrund"
+        },
+        "opplysninger" : [ "01a2361f-1061-728a-9d5e-6d2d8825d07b" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a76e",
+    "navn" : "Oppfyller vilkåret om tap av arbeidstid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1067-76a6-be99-61c52ffa79ad",
+      "opprettet" : "2026-12-02T10:38:55.20728",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "SjekkAvTerskel"
+        },
+        "opplysninger" : [ "01a2361f-0f0f-74a9-ba6c-dfedfe2e5ba9", "01a2361f-1062-7755-870f-9db3416dc7c0", "01a2361f-0f28-75ca-adfe-36300fc63b21" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9435-72a8-b1ce-9575cbc2a76f",
+    "navn" : "Oppfyller vilkåret om tap av arbeidsinntekt og arbeidstid",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-106e-7414-9d00-15fbf5ffff56",
+      "opprettet" : "2026-12-02T10:38:55.21412",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Alle"
+        },
+        "opplysninger" : [ "01a2361f-0fa2-7165-879b-5fdf0157a552", "01a2361f-1067-76a6-be99-61c52ffa79ad", "01a2361f-0f30-7643-ad22-5baa69c2ad04", "01a2361f-0f15-7477-93b2-0f8f0a947828" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a23b",
+    "navn" : "Barn fra register/søknad/saksbehandler",
+    "datatype" : "barn",
+    "perioder" : [ {
+      "id" : "01a2361f-1139-70d5-8047-eac23ca3ff81",
+      "opprettet" : "2026-12-02T10:38:55.417817",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "søknadBarnId" : "01a2361f-10ae-7032-9137-e66a35ac7fc9",
+        "verdi" : [ ],
+        "datatype" : "barn"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:55.378022",
+        "meldingId" : "df8f824e-a85a-4f47-ab8b-595968a6cb49"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "innhentMed"
+        },
+        "opplysninger" : [ "01a2361f-0b8a-7495-92fd-5580446d2bff" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942e-7cb0-aa59-05ea449d88e0",
+    "navn" : "Oppgitt andre ytelser utenfor NAV i søknaden",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1139-70d5-8047-eac23ca3ff82",
+      "opprettet" : "2026-12-02T10:38:55.417914",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "kilde" : {
+        "type" : "Behovsløser",
+        "registrert" : "2026-12-02T10:38:55.37975",
+        "meldingId" : "df8f824e-a85a-4f47-ab8b-595968a6cb49"
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019e2085-a97a-776b-ba2c-4bca8e01a166",
+    "navn" : "Barn som gir tillegg",
+    "datatype" : "barn",
+    "perioder" : [ {
+      "id" : "01a2361f-113b-7207-b6d8-c4b57fbee8f6",
+      "opprettet" : "2026-12-02T10:38:55.419248",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "søknadBarnId" : "01a2361f-1139-70d5-8047-eac23ca3ff81",
+        "verdi" : [ ],
+        "datatype" : "barn"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Barnetillegg"
+        },
+        "opplysninger" : [ "01a2361f-1139-70d5-8047-eac23ca3ff81" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a2d",
+    "navn" : "Skal samordnes med ytelser utenfor folketrygden",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-113e-7431-9a8d-883db730633c",
+      "opprettet" : "2026-12-02T10:38:55.421998",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-1139-70d5-8047-eac23ca3ff82", "01a2361f-0fd9-7590-88fb-255e9d6b4822", "01a2361f-0fdb-76e2-b01b-c0bb93f437bd", "01a2361f-0fdc-7030-a92e-65eb8bdc4acd", "01a2361f-0fde-73ca-a7c1-1b8886377529", "01a2361f-0fe0-7056-adb9-8adb6308ddff", "01a2361f-0fe1-7284-be54-3114706133e6" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a23c",
+    "navn" : "Antall barn som gir rett til barnetillegg",
+    "datatype" : "heltall",
+    "perioder" : [ {
+      "id" : "01a2361f-1140-74ae-b19a-6a262294eaaf",
+      "opprettet" : "2026-12-02T10:38:55.424459",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "heltall"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "AntallAv"
+        },
+        "opplysninger" : [ "01a2361f-113b-7207-b6d8-c4b57fbee8f6" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a244",
+    "navn" : "Sum av barnetillegg",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1143-740c-9d64-c18d881deb0b",
+      "opprettet" : "2026-12-02T10:38:55.42759",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-0fbc-7672-b5aa-83a5d099579a", "01a2361f-1140-74ae-b19a-6a262294eaaf" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a245",
+    "navn" : "Dagsats med barnetillegg før samordning",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1146-76d2-8c3f-c286eb35e934",
+      "opprettet" : "2026-12-02T10:38:55.430844",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1242,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Addisjon"
+        },
+        "opplysninger" : [ "01a2361f-105d-72f4-b3e8-f34194043d69", "01a2361f-1143-740c-9d64-c18d881deb0b" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a24c",
+    "navn" : "Har barnetillegg",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1149-7111-8973-e0cb01b0f621",
+      "opprettet" : "2026-12-02T10:38:55.433223",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnnEllerLik"
+        },
+        "opplysninger" : [ "01a2361f-1143-740c-9d64-c18d881deb0b", "01a2361f-0fbc-7672-b5aa-83a5d099579a" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a242",
+    "navn" : "Andel av dagsats med barnetillegg som overstiger maks andel av dagpengegrunnlaget",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-114c-7373-bbfe-8d7af57f96f3",
+      "opprettet" : "2026-12-02T10:38:55.436011",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 0,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Substraksjon"
+        },
+        "opplysninger" : [ "01a2361f-1146-76d2-8c3f-c286eb35e934", "01a2361f-1064-74c6-ab38-796cc00c6ad2" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a240",
+    "navn" : "Avrundet ukessats med barnetillegg før samordning",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-114d-713c-8392-abe996905620",
+      "opprettet" : "2026-12-02T10:38:55.437964",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 6210,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-1146-76d2-8c3f-c286eb35e934", "01a2361f-0fc3-751f-912f-e71b5ae4b6d3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a243",
+    "navn" : "Andel av dagsats uten barnetillegg avkortet til maks andel av dagpengegrunnlaget",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1151-700a-9f45-cbacc8fdae67",
+      "opprettet" : "2026-12-02T10:38:55.441426",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1242,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Substraksjon"
+        },
+        "opplysninger" : [ "01a2361f-105d-72f4-b3e8-f34194043d69", "01a2361f-114c-7373-bbfe-8d7af57f96f3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9434-79e8-a64d-1a23cc5d86eb",
+    "navn" : "Samordnet dagsats uten barnetillegg",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1154-76b5-8400-fc9465f019bc",
+      "opprettet" : "2026-12-02T10:38:55.444577",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1242,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Substraksjon"
+        },
+        "opplysninger" : [ "01a2361f-1151-700a-9f45-cbacc8fdae67", "01a2361f-0ff8-74d5-a3be-cf09ddbdf48c" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9434-79e8-a64d-1a23cc5d86ec",
+    "navn" : "Samordnet dagsats er større enn 0",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1156-77b9-952c-1bef7a2031f0",
+      "opprettet" : "2026-12-02T10:38:55.446915",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "StørreEnnEllerLik"
+        },
+        "opplysninger" : [ "01a2361f-1151-700a-9f45-cbacc8fdae67", "01a2361f-0ff8-74d5-a3be-cf09ddbdf48c" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a2f",
+    "navn" : "Samordnet ukessats uten barnetillegg",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1159-768a-af5d-bc81f87f0072",
+      "opprettet" : "2026-12-02T10:38:55.449696",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 6210,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-1154-76b5-8400-fc9465f019bc", "01a2361f-0fc3-751f-912f-e71b5ae4b6d3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9434-79e8-a64d-1a23cc5d86ef",
+    "navn" : "Utfall etter samordning",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-115c-732a-8efe-d807c287f891",
+      "opprettet" : "2026-12-02T10:38:55.452441",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "EnAv"
+        },
+        "opplysninger" : [ "01a2361f-1156-77b9-952c-1bef7a2031f0", "01a2361f-1149-7111-8973-e0cb01b0f621" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a30",
+    "navn" : "Minste mulige ukessats som som kan brukes",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-115e-7111-9dd3-2bbf389f620e",
+      "opprettet" : "2026-12-02T10:38:55.454967",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 2906.49,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "MinstAv"
+        },
+        "opplysninger" : [ "01a2361f-1159-768a-af5d-bc81f87f0072", "01a2361f-0ffa-7311-9b56-cf0491507d3a" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a31",
+    "navn" : "Ukessats trukket ned for ytelser utenfor folketrygden",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1161-7574-ac0a-cc54982c4c05",
+      "opprettet" : "2026-12-02T10:38:55.457333",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 6210,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Substraksjon"
+        },
+        "opplysninger" : [ "01a2361f-1159-768a-af5d-bc81f87f0072", "01a2361f-0ffc-738c-b439-5c20490b1168" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a32",
+    "navn" : "Samordnet ukessats med ytelser utenfor folketrygden",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1164-741c-94db-1f83a3a488ee",
+      "opprettet" : "2026-12-02T10:38:55.460708",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 6210,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HøyesteAv"
+        },
+        "opplysninger" : [ "01a2361f-115e-7111-9dd3-2bbf389f620e", "01a2361f-1161-7574-ac0a-cc54982c4c05" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-942f-7bde-ab16-68ffd19e9a33",
+    "navn" : "Dagsats uten barnetillegg samordnet",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1167-7659-b9cb-3fe06d1a61e0",
+      "opprettet" : "2026-12-02T10:38:55.463155",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1242,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Divisjon"
+        },
+        "opplysninger" : [ "01a2361f-1164-741c-94db-1f83a3a488ee", "01a2361f-0fc3-751f-912f-e71b5ae4b6d3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a24d",
+    "navn" : "Samordnet dagsats med barnetillegg",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1169-71d0-b468-9e757f43d12a",
+      "opprettet" : "2026-12-02T10:38:55.465377",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1242,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Addisjon"
+        },
+        "opplysninger" : [ "01a2361f-1167-7659-b9cb-3fe06d1a61e0", "01a2361f-1143-740c-9d64-c18d881deb0b" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a250",
+    "navn" : "Har samordnet",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-116b-76d4-ac0a-4dc0475bb1c3",
+      "opprettet" : "2026-12-02T10:38:55.467192",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : false,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "ErUlik"
+        },
+        "opplysninger" : [ "01a2361f-1151-700a-9f45-cbacc8fdae67", "01a2361f-1167-7659-b9cb-3fe06d1a61e0" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a24f",
+    "navn" : "Dagsats med barnetillegg etter samordning og 90 % regel",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-116d-77f4-9eb5-a969eb5ca1d2",
+      "opprettet" : "2026-12-02T10:38:55.469411",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 1242,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "MinstAv"
+        },
+        "opplysninger" : [ "01a2361f-1169-71d0-b468-9e757f43d12a", "01a2361f-1064-74c6-ab38-796cc00c6ad2" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-9428-74d5-b160-f63a4c61a24e",
+    "navn" : "Ukessats med barnetillegg etter samordning",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1170-74b8-a157-67fa7d71842f",
+      "opprettet" : "2026-12-02T10:38:55.472193",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 6210,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-116d-77f4-9eb5-a969eb5ca1d2", "01a2361f-0fc3-751f-912f-e71b5ae4b6d3" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "019523aa-7941-7dd2-8c43-0644d7b43f57",
+    "navn" : "Tre ganger dagsats",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1172-752e-8b2c-4ed91d63f306",
+      "opprettet" : "2026-12-02T10:38:55.474769",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 3726,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "Multiplikasjon"
+        },
+        "opplysninger" : [ "01a2361f-116d-77f4-9eb5-a969eb5ca1d2", "01a2361f-0fd7-7669-91b1-955d2fba33ae" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "0194881f-943f-78d9-b874-00a4944c54ef",
+    "navn" : "Egenandel",
+    "datatype" : "penger",
+    "perioder" : [ {
+      "id" : "01a2361f-1175-7078-9c9d-3332a98f15d8",
+      "opprettet" : "2026-12-02T10:38:55.47721",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : 3726,
+        "datatype" : "penger"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "HvisSannMedResultat"
+        },
+        "opplysninger" : [ "01a2361f-0eb8-7012-87d4-3b2c675d76f7", "01a2361f-1172-752e-8b2c-4ed91d63f306" ]
+      }
+    } ]
+  }, {
+    "opplysningTypeId" : "01990a09-0eab-7957-b88f-14484a50e194",
+    "navn" : "Har løpende rett på dagpenger",
+    "datatype" : "boolsk",
+    "perioder" : [ {
+      "id" : "01a2361f-1181-77a5-911c-e1e2fb1261e0",
+      "opprettet" : "2026-12-02T10:38:55.489275",
+      "type" : "Faktum",
+      "opprinnelse" : "Ny",
+      "gyldigFraOgMed" : "2018-06-21",
+      "verdi" : {
+        "verdi" : true,
+        "datatype" : "boolsk"
+      },
+      "utledetAv" : {
+        "regel" : {
+          "navn" : "RettighetsperiodePlugin"
+        },
+        "opplysninger" : [ "01a2361f-0ca4-76c9-847a-9b20f21ab7ad", "01a2361f-0cd7-7232-b3b0-e59a5e9f4d9b", "01a2361f-0e09-72eb-b918-f24bff3991a1", "01a2361f-0e53-729f-b3ac-2c4fc74a8ce8", "01a2361f-0ed1-7023-aa96-af444bf4c7fc", "01a2361f-0ee0-7495-8928-1515bf8a639d", "01a2361f-0ef3-7658-ba74-3002af783b21", "01a2361f-0ef7-7249-a51a-01c80cc0c946", "01a2361f-0efa-75a7-b956-3de5fc7cc8e9", "01a2361f-0f26-72df-9df8-5c8dd26c981c", "01a2361f-0f9a-72b0-aeee-24545fb5acd3", "01a2361f-0fa9-74af-a744-986f65dca5f2", "01a2361f-0fac-756e-bda5-33206b52884c", "01a2361f-106e-7414-9d00-15fbf5ffff56" ]
+      }
+    } ]
+  } ],
+  "utbetalinger" : [ ],
+  "behandletAv" : [ {
+    "rolle" : "saksbehandler",
+    "behandler" : {
+      "ident" : "NAV123123"
+    }
+  }, {
+    "rolle" : "beslutter",
+    "behandler" : {
+      "ident" : "NAV987987"
+    }
+  } ],
+  "førteTil" : "Innvilgelse",
+  "@event_name" : "behandlingsresultat",
+  "@id" : "d15239e2-2d7d-48cc-80dc-b690caccf128",
+  "@opprettet" : "2026-12-02T10:38:56.101094",
+  "system_read_count" : 0,
+  "system_participating_services" : [ {
+    "id" : "d15239e2-2d7d-48cc-80dc-b690caccf128",
+    "time" : "2026-12-02T10:38:56.101094"
+  } ]
+}

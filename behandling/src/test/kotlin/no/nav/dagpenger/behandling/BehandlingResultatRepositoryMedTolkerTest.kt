@@ -63,4 +63,21 @@ class BehandlingResultatRepositoryMedTolkerTest {
 
         perioder.size shouldBe 0
     }
+
+    @Test
+    fun `hentDagpengeperioder returnerer tom liste for ingen perioder`() {
+        every { repository.hent("12345678901") } returns
+            listOf(objectMapper.readTree(BehandlingsresultatScenarioer.innvilgelse_permittering_v1))
+
+        val perioder =
+            runBlocking {
+                repositoryMedTolker.hentDagpengeperioder(
+                    DatadelingRequestDTO("12345678901", LocalDate.MIN, LocalDate.MAX),
+                )
+            }
+
+        perioder.size shouldBe 1
+        perioder.first().fraOgMed shouldBe LocalDate.of(2018, 6, 21)
+        perioder.first().ytelseType shouldBe YtelseType.Permittering
+    }
 }

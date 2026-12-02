@@ -42,8 +42,7 @@ class BehandlingResultatRepositoryMedTolker(
                             (
                                 rettighetstyper.fraOgMed.isBefore(rettighetsperiode.fraOgMed) ||
                                     rettighetstyper.fraOgMed.isEqual(rettighetsperiode.fraOgMed)
-                            ) &&
-                                (rettighetstyper.tilOgMed.isAfter(rettighetsperiode.tilOgMed ?: LocalDate.MAX))
+                            )
                         }?.type ?: Rettighetstype.ORDINÆR
 
                 Periode(

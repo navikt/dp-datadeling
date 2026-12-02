@@ -11,6 +11,15 @@ object BehandlingsresultatScenarioer {
             .readText()
     }
 
+    val innvilgelse_permittering_v1 by lazy {
+        requireNotNull(
+            this.javaClass
+                .getResourceAsStream("/testdata/behandlingsresultat_permittering_v1.json"),
+        ) { "Kunne ikke finne /testdata/behandlingsresultat_permittering_v1.json" }
+            .reader()
+            .readText()
+    }
+
     val avslag_v1 by lazy {
         requireNotNull(
             this.javaClass
