@@ -7,7 +7,6 @@ import io.ktor.server.auth.jwt.JWTPrincipal
 import io.ktor.server.auth.jwt.jwt
 import io.ktor.server.auth.principal
 import no.nav.dagpenger.datadeling.IssuerConfig
-import no.nav.dagpenger.datadeling.defaultLogger
 import java.util.concurrent.TimeUnit
 
 fun ApplicationCall.orgNummer(): String =
@@ -70,17 +69,10 @@ fun AuthenticationConfig.jwtAuth(
             .build()
 
     jwt(name) {
-        verifier(jwkProvider, config.issuer)
+        verifier(jwkProvider, config.issuer) {
+            withClaim(config.audienceClaim, config.scope)
+        }
         validate { cred ->
-            // Scope i maskinporten token
-            // Aud i Azure AD token
-            if (cred.getClaim("scope", String::class) != config.scope &&
-                cred.getClaim("aud", String::class) != config.scope
-            ) {
-                defaultLogger.warn { "Wrong scope/aud in claim" }
-                return@validate null
-            }
-
             JWTPrincipal(cred.payload)
         }
     }
