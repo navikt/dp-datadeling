@@ -74,7 +74,7 @@ inbounds:
     cluster: prod-gcp
     permissions:
       roles:
-        - "rettighetsperioder"
+        - "saker"
   - application: arena
     namespace: teamarenanais
     cluster: prod-fss

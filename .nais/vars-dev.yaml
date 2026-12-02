@@ -74,7 +74,7 @@ inbounds:
     cluster: dev-gcp
     permissions:
       roles:
-        - "rettighetsperioder"
+        - "saker"
   - application: arena
     namespace: teamarenanais
     cluster: dev-fss

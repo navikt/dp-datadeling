@@ -23,7 +23,7 @@ import java.util.UUID
 fun Route.sakRoutes(sakService: SakService) {
     authenticate("azure") {
         route("/dagpenger/datadeling/v1/saker") {
-            kreverTilgang(Tilgangsrolle.nks)
+            kreverTilgang(Tilgangsrolle.saker)
             post {
                 val inkluder = call.valgteInkluder() ?: return@post call.respond(HttpStatusCode.BadRequest)
                 val dato = call.valgtDato() ?: return@post call.respond(HttpStatusCode.BadRequest)

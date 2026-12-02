@@ -61,7 +61,7 @@ class SakRoutesTest {
         utfall: String? = null,
     ) = Søknadsbehandling(søknadId, sakId, innsendt, tilstand, utfall)
 
-    private val token get() = issueAzureToken(azpRoles = listOf(Tilgangsrolle.nks.name))
+    private val token get() = issueAzureToken(azpRoles = listOf(Tilgangsrolle.saker.name))
 
     private val sakerUrl = "/dagpenger/datadeling/v1/saker"
 
