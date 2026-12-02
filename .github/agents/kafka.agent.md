@@ -138,9 +138,9 @@ class UserCreatedRiver(
     }
 
     override fun onPacket(packet: JsonMessage, context: MessageContext) {
-        val userId = packet["user_id"].asText()
-        val email = packet["email"].asText()
-        val name = packet["name"].asText()
+        val userId = packet["user_id"].asString()
+        val email = packet["email"].asString()
+        val name = packet["name"].asString()
         val createdAt = packet["created_at"].asLocalDateTime()
 
         logger.info("Processing user_created event for user $userId")
@@ -202,7 +202,7 @@ validate { packet ->
 
 ```kotlin
 override fun onPacket(packet: JsonMessage, context: MessageContext) {
-    val userId = packet["user_id"].asText()
+    val userId = packet["user_id"].asString()
 
     // Process the event
     processUser(userId)
@@ -452,8 +452,8 @@ class UserCreatedRiver(
 
 ```kotlin
 override fun onPacket(packet: JsonMessage, context: MessageContext) {
-    val eventId = packet["@id"].asText()
-    val userId = packet["user_id"].asText()
+    val eventId = packet["@id"].asString()
+    val userId = packet["user_id"].asString()
 
     // Check if already processed
     if (eventRepository.exists(eventId)) {
@@ -513,8 +513,8 @@ class UserCreatedRiver(
 
 ```kotlin
 override fun onPacket(packet: JsonMessage, context: MessageContext) {
-    val userId = packet["user_id"].asText()
-    val eventId = packet["@id"].asText()
+    val userId = packet["user_id"].asString()
+    val eventId = packet["@id"].asString()
 
     logger.info(
         "Processing user_created event",
@@ -553,7 +553,7 @@ class UserCreatedRiver(
 ) : River.PacketListener {
 
     override fun onPacket(packet: JsonMessage, context: MessageContext) {
-        val userId = packet["user_id"].asText()
+        val userId = packet["user_id"].asString()
 
         // Enrich with additional data
         val permissions = permissionService.getPermissions(userId)
@@ -580,7 +580,7 @@ class PaymentAggregatorRiver(
 ) : River.PacketListener {
 
     override fun onPacket(packet: JsonMessage, context: MessageContext) {
-        val userId = packet["user_id"].asText()
+        val userId = packet["user_id"].asString()
         val amount = packet["amount"].asDouble()
 
         // Aggregate payments per user

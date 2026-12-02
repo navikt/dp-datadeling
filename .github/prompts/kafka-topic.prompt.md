@@ -42,11 +42,11 @@ class YourEventRiver(rapidsConnection: RapidsConnection) : River.PacketListener 
     }
 
     override fun onPacket(packet: JsonMessage, context: MessageContext) {
-        val requiredField = packet["required_field_1"].asText()
-        val optionalField = packet["optional_field"].takeIf { !it.isMissingOrNull() }?.asText()
+        val requiredField = packet["required_field_1"].asString()
+        val optionalField = packet["optional_field"].takeIf { !it.isMissingOrNull() }?.asString()
 
         // Process the event
-        logger.info { "Processing event: ${packet["@event_name"].asText()}" }
+        logger.info { "Processing event: ${packet["@event_name"].asString()}" }
 
         // Perform business logic
         val result = processEvent(requiredField, optionalField)
@@ -55,7 +55,7 @@ class YourEventRiver(rapidsConnection: RapidsConnection) : River.PacketListener 
         val response = JsonMessage.newNeed(
             listOf("RequiredCapability"),
             mapOf(
-                "correlation_id" to packet["@id"].asText(),
+                "correlation_id" to packet["@id"].asString(),
                 "result" to result,
                 "processed_at" to LocalDateTime.now().toString()
             )
@@ -133,8 +133,8 @@ class YourEventRiverTest {
 
         testRapid.inspektør.size shouldBe 1
         val published = testRapid.inspektør.message(0)
-        published["correlation_id"].asText() shouldBe "test-correlation-id"
-        published["result"].asText() shouldBe "processed"
+        published["correlation_id"].asString() shouldBe "test-correlation-id"
+        published["result"].asString() shouldBe "processed"
     }
 
     @Test

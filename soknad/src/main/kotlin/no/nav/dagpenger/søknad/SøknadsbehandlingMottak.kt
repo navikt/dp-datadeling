@@ -88,7 +88,7 @@ abstract class SøknadsbehandlingMottak(
                 sakId = UUID.fromString(packet["behandlingsskjedeId"].asString()),
                 ident = packet["ident"].asString(),
                 tidspunkt = packet["@opprettet"].asLocalDateTime(),
-                utfall = packet["førteTil"].takeUnless { it.isMissingNode || it.isNull }?.asText(),
+                utfall = packet["førteTil"].takeUnless { it.isMissingNode || it.isNull }?.asString(),
             )
 
         withLoggingContext("søknadId" to hendelse.søknadId.toString(), "behandlingId" to hendelse.behandlingId.toString()) {

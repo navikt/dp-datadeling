@@ -348,7 +348,7 @@ class MyEventRiver(rapidsConnection: RapidsConnection) : River.PacketListener {
     }
 
     override fun onPacket(packet: JsonMessage, context: MessageContext) {
-        val requiredField = packet["required_field"].asText()
+        val requiredField = packet["required_field"].asString()
         // Process event
 
         // Publish new event if needed

@@ -157,7 +157,7 @@ class SakRoutesTest {
             val body = client.testPost("$sakerUrl?include=meldekort", enDatadelingRequest(), token).bodyAsText()
 
             val sak = objectMapper.readTree(body)[0]
-            sak["meldekort"].elementer().map { it["id"].asText() } shouldBe listOf("mk-1")
+            sak["meldekort"].elementer().map { it["id"].asString() } shouldBe listOf("mk-1")
             sak.has("beregninger") shouldBe false
         }
 
@@ -170,9 +170,9 @@ class SakRoutesTest {
 
             val sak = objectMapper.readTree(body)[0]
             sak.has("meldekort") shouldBe false
-            sak["beregninger"].elementer().map { it["fraOgMed"].asText() } shouldBe
+            sak["beregninger"].elementer().map { it["fraOgMed"].asString() } shouldBe
                 listOf("${idag.minusDays(14)}", "${idag.minusDays(7)}")
-            sak["beregninger"][0]["kilde"].asText() shouldBe "DP_SAK"
+            sak["beregninger"][0]["kilde"].asString() shouldBe "DP_SAK"
             sak["beregninger"][1]["gjenståendeDager"].asInt() shouldBe 258
         }
 
@@ -276,7 +276,7 @@ class SakRoutesTest {
 
             val sak = objectMapper.readTree(client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText())[0]
 
-            sak["status"].asText() shouldBe "Løpende"
+            sak["status"].asString() shouldBe "Løpende"
             sak["rettighetsperioder"].last()["harRett"].asBoolean() shouldBe false
             sak["rettighetsperioder"].size() shouldBe 2
         }
@@ -323,7 +323,7 @@ class SakRoutesTest {
 
             val saker = objectMapper.readTree(client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText())
 
-            saker.elementer().map { it["sakId"].asText() to it["status"].asText() } shouldBe
+            saker.elementer().map { it["sakId"].asString() to it["status"].asString() } shouldBe
                 listOf("$sakId" to "Løpende", "$annenSakId" to "Avsluttet")
         }
 
@@ -337,8 +337,8 @@ class SakRoutesTest {
 
             response.status shouldBe HttpStatusCode.OK
             val sak = objectMapper.readTree(response.bodyAsText())
-            sak["status"].asText() shouldBe "Løpende"
-            sak["sakId"].asText() shouldBe "$sakId"
+            sak["status"].asString() shouldBe "Løpende"
+            sak["sakId"].asString() shouldBe "$sakId"
             sak["meldekort"].size() shouldBe 1
             sak["beregninger"].size() shouldBe 2
         }
