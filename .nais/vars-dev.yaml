@@ -70,7 +70,7 @@ inbounds:
         - "rettighetsperioder"
         - "beregninger"
   - application: saas-proxy
-    namespace: teamcrm
+    namespace: platforce
     cluster: dev-gcp
     permissions:
       roles:
