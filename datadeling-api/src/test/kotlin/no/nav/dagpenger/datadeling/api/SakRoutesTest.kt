@@ -125,7 +125,7 @@ class SakRoutesTest {
                 objectMapper.readTree(
                     client.testPost("$sakerUrl?include=opplysninger", enDatadelingRequest(), token).bodyAsText(),
                 )[0]
-            perioder["opplysninger"]["visning"].asText() shouldBe "Perioder"
+            perioder["opplysninger"]["visning"].asString() shouldBe "Perioder"
             perioder["opplysninger"]["antallBarn"].elementer().size shouldBe 2
 
             val dato = idag.minusDays(1)
@@ -133,8 +133,8 @@ class SakRoutesTest {
                 objectMapper.readTree(
                     client.testPost("$sakerUrl?include=opplysninger&gjelderFor=$dato", enDatadelingRequest(), token).bodyAsText(),
                 )[0]
-            enkeltdag["opplysninger"]["visning"].asText() shouldBe "Enkeltdag"
-            enkeltdag["opplysninger"]["gjelderFor"].asText() shouldBe dato.toString()
+            enkeltdag["opplysninger"]["visning"].asString() shouldBe "Enkeltdag"
+            enkeltdag["opplysninger"]["gjelderFor"].asString() shouldBe dato.toString()
             enkeltdag["opplysninger"]["antallBarn"].asInt() shouldBe 2
 
             val utenInclude = objectMapper.readTree(client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText())[0]
