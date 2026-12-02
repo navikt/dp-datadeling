@@ -39,7 +39,7 @@ object TestApplication {
             ).serialize()
 
     internal fun issueAzureToken(
-        azpName: String? = null,
+        azpName: String = "test-app",
         azpId: String? = null,
         azpRoles: List<String> = emptyList(),
     ): String =
@@ -50,7 +50,7 @@ object TestApplication {
                 claims =
                     listOfNotNull(
                         "idtyp" to "app",
-                        azpName?.let { "azp_name" to it },
+                        "azp_name" to azpName,
                         azpId?.let { "azp" to it },
                         azpRoles.let { "roles" to it },
                     ).toMap(),
