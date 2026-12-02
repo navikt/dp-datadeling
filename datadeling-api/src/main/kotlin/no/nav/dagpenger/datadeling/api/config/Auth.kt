@@ -7,18 +7,8 @@ import io.ktor.server.auth.jwt.JWTPrincipal
 import io.ktor.server.auth.jwt.jwt
 import io.ktor.server.auth.principal
 import no.nav.dagpenger.datadeling.IssuerConfig
+import no.nav.dagpenger.datadeling.api.plugins.entraIdKonsument
 import java.util.concurrent.TimeUnit
-
-fun ApplicationCall.orgNummer(): String =
-    principal<JWTPrincipal>()
-        ?.payload
-        ?.claims
-        ?.get("consumer")
-        ?.asMap()
-        ?.get("ID")
-        ?.let { it as String }
-        ?.parseISO6523ToOrgnummer()
-        ?: throw IllegalArgumentException("Fant ikke orgnummer i jwt")
 
 internal fun String.parseISO6523ToOrgnummer(): String {
     val strings = this.split(":")
@@ -38,17 +28,7 @@ internal fun String.parseISO6523ToOrgnummer(): String {
     return muligOrgnummer
 }
 
-fun ApplicationCall.konsument(): String =
-    principal<JWTPrincipal>()?.let { it.payload.claims["azp_name"]?.asString() }
-        ?: runCatching { "orgnr-" + orgNummer() }.getOrElse { "ukjent" }
-
-val ApplicationCall.applikasjonsroller
-    get() =
-        this
-            .principal<JWTPrincipal>()
-            ?.getListClaim("roles", String::class)
-            ?.toSet()
-            ?: emptySet()
+fun ApplicationCall.konsument(): String = entraIdKonsument?.konsumentnavn ?: maskinportenkonsument ?: "ukjent"
 
 val ApplicationCall.applicationId
     get() =
@@ -57,6 +37,19 @@ val ApplicationCall.applicationId
             ?.getClaim("azp", String::class)
             .takeUnless { it.isNullOrBlank() }
             ?: "n/a"
+
+private val ApplicationCall.maskinportenkonsument get() =
+    principal<JWTPrincipal>()
+        ?.payload
+        ?.claims
+        ?.get("consumer")
+        ?.asMap()
+        ?.get("ID")
+        ?.let { it as String }
+        ?.parseISO6523ToOrgnummer()
+        ?.let {
+            "orgnr-$it"
+        }
 
 fun AuthenticationConfig.jwtAuth(
     name: String,

@@ -49,6 +49,7 @@ object TestApplication {
                 audience = AZURE_APP_CLIENT_ID,
                 claims =
                     listOfNotNull(
+                        "idtyp" to "app",
                         azpName?.let { "azp_name" to it },
                         azpId?.let { "azp" to it },
                         azpRoles.let { "roles" to it },
