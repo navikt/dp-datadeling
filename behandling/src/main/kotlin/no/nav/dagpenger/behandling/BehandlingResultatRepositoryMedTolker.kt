@@ -1,7 +1,6 @@
 package no.nav.dagpenger.behandling
 
 import no.nav.dagpenger.datadeling.models.DatadelingRequestDTO
-import java.time.LocalDate
 import java.util.UUID
 
 /**
