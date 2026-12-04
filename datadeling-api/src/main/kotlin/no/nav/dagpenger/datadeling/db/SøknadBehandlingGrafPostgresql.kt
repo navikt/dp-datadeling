@@ -47,7 +47,7 @@ class SøknadBehandlingGrafPostgresql(
                     queryOf(
                         //language=PostgreSQL
                         """
-                        SELECT COALESCE(b.soknad_id::text, s.soknad_id) AS soknad_id, b.sak_id, b.behandling_id, b.tilstand, b.utfall, b.sist_endret,
+                        SELECT COALESCE(b.ident::text, s.ident) AS ident, COALESCE(b.soknad_id::text, s.soknad_id) AS soknad_id, b.sak_id, b.behandling_id, b.tilstand, b.utfall, b.sist_endret,
                                COALESCE(s.dato_innsendt, b.opprettet) AS innsendt
                         FROM $fra
                         WHERE $betingelse
@@ -66,6 +66,7 @@ class SøknadBehandlingGrafPostgresql(
         return Søknadsbehandling(
             søknadId = søknadId,
             sakId = uuidOrNull("sak_id"),
+            ident = string("ident"),
             innsendt = localDateTime("innsendt"),
             tilstand = tilstand,
             utfall = stringOrNull("utfall").takeIf { tilstand == SøknadsbehandlingTilstand.Ferdig },

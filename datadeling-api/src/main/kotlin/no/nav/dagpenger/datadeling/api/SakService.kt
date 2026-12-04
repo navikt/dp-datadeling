@@ -72,10 +72,13 @@ class SakService(
         sakId: UUID,
         inkluder: Set<SakInkluderDTO>,
         dato: LocalDate?,
-    ): SakDTO? {
+    ): Pair<SakDTO, String>? {
         val søknadsbehandlinger = søknadBehandlingGraf.søknaderForSak(sakId).flatMap { it.søknadsbehandlinger }
-        return behandlinger.hentSak(sakId)?.tilDTO(inkluder, dato, søknadsbehandlinger)
-            ?: søknadsbehandlinger.takeIf { it.isNotEmpty() }?.let { sakUtenResultat(sakId, it, inkluder) }
+        return behandlinger.hentSak(sakId)?.let {
+            it.tilDTO(inkluder, dato, søknadsbehandlinger) to it.ident
+        } ?: søknadsbehandlinger.takeIf { it.isNotEmpty() }?.let {
+            sakUtenResultat(sakId, it, inkluder) to it.first().ident
+        }
     }
 
     private fun List<Søknadsbehandling>.tilDTO() =

@@ -56,6 +56,21 @@ object TestApplication {
                     ).toMap(),
             ).serialize()
 
+    internal fun issueAnsattToken(
+        navIdent: String = "Z999999",
+        azpId: String = "app_id",
+    ): String =
+        mockOAuth2Server
+            .issueToken(
+                issuerId = AZURE_ISSUER_ID,
+                audience = AZURE_APP_CLIENT_ID,
+                claims =
+                    listOfNotNull(
+                        "azp" to azpId,
+                        "NAVident" to navIdent,
+                    ).toMap(),
+            ).serialize()
+
     fun setup() {
         System.setProperty("MASKINPORTEN_JWKS_URI", mockOAuth2Server.jwksUrl(MASKINPORTEN_ISSUER_ID).toString())
         System.setProperty("MASKINPORTEN_WELL_KNOWN_URL", mockOAuth2Server.wellKnownUrl(MASKINPORTEN_ISSUER_ID).toString())
@@ -103,6 +118,7 @@ object TestApplication {
         dagpengestatusService: DagpengestatusService = mockk(relaxed = true),
         ressursService: RessursService = mockk(relaxed = true),
         sakService: SakService = mockk(relaxed = true),
+        tilgangsmaskin: Tilgangsmaskin = mockk(relaxed = true),
         test: suspend ApplicationTestBuilder.() -> Unit,
     ) {
         withMockAuthServerAndTestApplication(moduleFunction = {
@@ -112,6 +128,7 @@ object TestApplication {
                 beregningerService = beregningerService,
                 dagpengestatusService = dagpengestatusService,
                 ressursService = ressursService,
+                tilgangsmaskin = tilgangsmaskin,
                 sakService = sakService,
             )
         }) {

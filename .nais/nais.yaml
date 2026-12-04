@@ -61,6 +61,8 @@ spec:
         - application: dp-arena-meldeplikt-adapter
         - application: logging
           namespace: nais-system
+        - application: populasjonstilgangskontroll
+          namespace: tilgangsmaskin
       external:
         - host: "{{ dpProxyHost }}"
   leaderElection: true
@@ -79,6 +81,8 @@ spec:
       value: "{{ dpProxyScope }}"
     - name: DP_DATADELING_URL
       value: https://{{ dpDatadelingHost }}
+    - name: TILGANGSMASKIN_SCOPE
+      value: "{{ tilgangsmaskinScope }}"
     - name: OBO_TOPIC
       value: "obo.ytelser-v1"
     - name: FEATURE_ARENA_PERIODER

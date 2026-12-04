@@ -1,5 +1,6 @@
 package no.nav.dagpenger.datadeling.api
 
+import io.ktor.client.request.request
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.auth.authenticate
 import io.ktor.server.request.receive
@@ -20,7 +21,10 @@ import java.util.UUID
  * Routes for saker: med status utledet fra behandlingene i dp-sak.
  * Autentisering via Azure AD.
  */
-fun Route.sakRoutes(sakService: SakService) {
+fun Route.sakRoutes(
+    sakService: SakService,
+    tilgangsmaskin: Tilgangsmaskin,
+) {
     authenticate("azure") {
         route("/dagpenger/datadeling/v1/saker") {
             kreverTilgang(Tilgangsrolle.saker)
@@ -28,14 +32,17 @@ fun Route.sakRoutes(sakService: SakService) {
                 val inkluder = call.valgteInkluder() ?: return@post call.respond(HttpStatusCode.BadRequest)
                 val dato = call.valgtDato() ?: return@post call.respond(HttpStatusCode.BadRequest)
                 val request = call.receive<DatadelingRequestDTO>()
+                if (!håndhevAnsattilgang(tilgangsmaskin, request.personIdent)) return@post
                 call.respond(HttpStatusCode.OK, sakService.hentSaker(request, inkluder, dato.verdi))
             }
             get("/{sakId}") {
                 val inkluder = call.valgteInkluder() ?: return@get call.respond(HttpStatusCode.BadRequest)
                 val dato = call.valgtDato() ?: return@get call.respond(HttpStatusCode.BadRequest)
                 val sakId = call.sakId() ?: return@get call.respond(HttpStatusCode.BadRequest)
-                val sak = sakService.hentSak(sakId, inkluder, dato.verdi)
-                if (sak == null) call.respond(HttpStatusCode.NotFound) else call.respond(HttpStatusCode.OK, sak)
+                val (sak, personIdent) =
+                    sakService.hentSak(sakId, inkluder, dato.verdi) ?: return@get call.respond(HttpStatusCode.NotFound)
+                if (!håndhevAnsattilgang(tilgangsmaskin, personIdent)) return@get
+                call.respond(HttpStatusCode.OK, sak)
             }
         }
     }

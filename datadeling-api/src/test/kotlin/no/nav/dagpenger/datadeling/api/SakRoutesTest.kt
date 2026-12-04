@@ -7,6 +7,7 @@ import io.ktor.http.HttpStatusCode
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.runBlocking
 import no.nav.dagpenger.behandling.BehandlingResultat
 import no.nav.dagpenger.behandling.BehandlingResultatRepositoryMedTolker
 import no.nav.dagpenger.behandling.BeregnetDag
@@ -15,6 +16,7 @@ import no.nav.dagpenger.behandling.Rettighetsperiode
 import no.nav.dagpenger.behandling.Rettighetstyper
 import no.nav.dagpenger.behandling.Sak
 import no.nav.dagpenger.behandling.SakBehandling
+import no.nav.dagpenger.datadeling.api.TestApplication.issueAnsattToken
 import no.nav.dagpenger.datadeling.api.TestApplication.issueAzureToken
 import no.nav.dagpenger.datadeling.api.TestApplication.testEndepunkter
 import no.nav.dagpenger.datadeling.api.config.Tilgangsrolle
@@ -52,6 +54,11 @@ class SakRoutesTest {
     private val sakService = SakService(repository, meldekortService, graf)
     private val søknadId = UUID.fromString("33333333-3333-3333-3333-333333333333")
     private val innsendt = LocalDateTime.of(2024, 2, 1, 9, 30, 0)
+    private val ident = "ident"
+    private val tilgangsmaskin =
+        mockk<Tilgangsmaskin> {
+            every { runBlocking { sjekkTilgang(any(), any()) } } returns true
+        }
 
     private fun enSøknadsbehandling(
         sakId: UUID,
@@ -59,9 +66,11 @@ class SakRoutesTest {
         søknadId: UUID = this.søknadId,
         innsendt: LocalDateTime = this.innsendt,
         utfall: String? = null,
-    ) = Søknadsbehandling(søknadId, sakId, innsendt, tilstand, utfall)
+        ident: String = this.ident,
+    ) = Søknadsbehandling(søknadId, sakId, ident, innsendt, tilstand, utfall)
 
     private val token get() = issueAzureToken(azpRoles = listOf(Tilgangsrolle.saker.name))
+    private val ansattoken get() = issueAnsattToken()
 
     private val sakerUrl = "/dagpenger/datadeling/v1/saker"
 
@@ -80,6 +89,13 @@ class SakRoutesTest {
         }
 
     @Test
+    fun `returnerer 403 uten tilgang i tilgangsmaskinen`() =
+        testEndepunkter(sakService = sakService) {
+            client.testPost(sakerUrl, enDatadelingRequest(), issueAnsattToken()).status shouldBe
+                HttpStatusCode.Forbidden
+        }
+
+    @Test
     fun `returnerer tom liste når personen ikke har saker`() =
         testEndepunkter(sakService = sakService) {
             every { repository.hentSaker(any()) } returns emptyList()
@@ -88,6 +104,31 @@ class SakRoutesTest {
 
             response.status shouldBe HttpStatusCode.OK
             response.bodyAsText() shouldEqualJson "[]"
+        }
+
+    @Test
+    fun `returnerer tynne saker uten meldekort og beregninger som standard - ansatt token`() =
+        testEndepunkter(sakService = sakService, tilgangsmaskin = tilgangsmaskin) {
+            every { repository.hentSaker(any()) } returns listOf(enLøpendeSak())
+
+            val response = client.testPost(sakerUrl, enDatadelingRequest(), ansattoken)
+
+            response.status shouldBe HttpStatusCode.OK
+            @Language("JSON")
+            response.bodyAsText() shouldEqualJson
+                """
+                [
+                  {
+                    "status": "Løpende",
+                    "sakId": "$sakId",
+                    "rettighetsperioder": [
+                      { "fraOgMed": "${idag.minusDays(30)}", "harRett": true }
+                    ],
+                    "gjenstående": { "dager": 258 },
+                    "sistEndret": "2024-03-01T12:00:00"
+                  }
+                ]
+                """.trimIndent()
         }
 
     @Test
