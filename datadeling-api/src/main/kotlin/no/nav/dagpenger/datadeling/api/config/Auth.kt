@@ -1,14 +1,8 @@
 package no.nav.dagpenger.datadeling.api.config
 
-import com.auth0.jwk.JwkProviderBuilder
 import io.ktor.server.application.ApplicationCall
-import io.ktor.server.auth.AuthenticationConfig
 import io.ktor.server.auth.jwt.JWTPrincipal
-import io.ktor.server.auth.jwt.jwt
 import io.ktor.server.auth.principal
-import no.nav.dagpenger.datadeling.IssuerConfig
-import no.nav.dagpenger.datadeling.api.plugins.entraIdKonsument
-import java.util.concurrent.TimeUnit
 
 internal fun String.parseISO6523ToOrgnummer(): String {
     val strings = this.split(":")
@@ -28,45 +22,40 @@ internal fun String.parseISO6523ToOrgnummer(): String {
     return muligOrgnummer
 }
 
-fun ApplicationCall.konsument(): String = entraIdKonsument?.konsumentnavn ?: maskinportenkonsument ?: "ukjent"
+fun ApplicationCall.konsument(): String = principal<EntraIdPrinsipal>()?.navn ?: principal<MaskinportenPrinsipal>()?.orgnummer ?: "ukjent"
 
-val ApplicationCall.applicationId
-    get() =
-        this
-            .principal<JWTPrincipal>()
-            ?.getClaim("azp", String::class)
-            .takeUnless { it.isNullOrBlank() }
-            ?: "n/a"
-
-private val ApplicationCall.maskinportenkonsument get() =
-    principal<JWTPrincipal>()
-        ?.payload
-        ?.claims
-        ?.get("consumer")
-        ?.asMap()
-        ?.get("ID")
-        ?.let { it as String }
-        ?.parseISO6523ToOrgnummer()
-        ?.let {
-            "orgnr-$it"
-        }
-
-fun AuthenticationConfig.jwtAuth(
-    name: String,
-    config: IssuerConfig,
+class MaskinportenPrinsipal(
+    val jwt: JWTPrincipal,
 ) {
-    val jwkProvider =
-        JwkProviderBuilder(config.jwksUri)
-            .cached(10, 24, TimeUnit.HOURS)
-            .rateLimited(10, 1, TimeUnit.MINUTES)
-            .build()
+    val orgnummer =
+        jwt
+            .payload
+            .claims
+            .getValue("consumer")
+            .asMap()
+            .getValue("ID")
+            .toString()
+            .parseISO6523ToOrgnummer()
+            .let { "orgnr-$it" }
+}
 
-    jwt(name) {
-        verifier(jwkProvider, config.issuer) {
-            withClaim(config.audienceClaim, config.scope)
-        }
-        validate { cred ->
-            JWTPrincipal(cred.payload)
-        }
+sealed class EntraIdPrinsipal(
+    val jwt: JWTPrincipal,
+) {
+    val applicationId = requireNotNull(jwt.getClaim("azp", String::class))
+
+    abstract val navn: String
+
+    class AppPrinsipal(
+        jwt: JWTPrincipal,
+    ) : EntraIdPrinsipal(jwt) {
+        override val navn = requireNotNull(jwt.getClaim("azp_name", String::class))
+        val roller = jwt.getListClaim("roles", String::class).toSet()
+    }
+
+    class AnsattPrinsipal(
+        jwt: JWTPrincipal,
+    ) : EntraIdPrinsipal(jwt) {
+        override val navn = requireNotNull(jwt.getClaim("NAVident", String::class))
     }
 }

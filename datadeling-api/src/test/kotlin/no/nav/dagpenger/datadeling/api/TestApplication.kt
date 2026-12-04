@@ -40,7 +40,7 @@ object TestApplication {
 
     internal fun issueAzureToken(
         azpName: String = "test-app",
-        azpId: String? = null,
+        azpId: String = "app_id",
         azpRoles: List<String> = emptyList(),
     ): String =
         mockOAuth2Server
@@ -51,8 +51,8 @@ object TestApplication {
                     listOfNotNull(
                         "idtyp" to "app",
                         "azp_name" to azpName,
-                        azpId?.let { "azp" to it },
-                        azpRoles.let { "roles" to it },
+                        "azp" to azpId,
+                        "roles" to azpRoles,
                     ).toMap(),
             ).serialize()
 

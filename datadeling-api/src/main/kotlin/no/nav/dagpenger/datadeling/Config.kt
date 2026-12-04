@@ -1,5 +1,6 @@
 package no.nav.dagpenger.datadeling
 
+import com.auth0.jwk.JwkProviderBuilder
 import com.natpryce.konfig.ConfigurationMap
 import com.natpryce.konfig.ConfigurationProperties.Companion.systemProperties
 import com.natpryce.konfig.EnvironmentVariables
@@ -12,6 +13,7 @@ import no.nav.dagpenger.oauth2.CachedOauth2Client
 import no.nav.dagpenger.oauth2.OAuth2Config
 import java.net.URI
 import java.net.URL
+import java.util.concurrent.TimeUnit
 import javax.sql.DataSource
 
 internal object Config {
@@ -52,7 +54,6 @@ internal object Config {
                     scope = "nav:dagpenger:afpprivat.read",
                     jwksUri = URI(properties[Key("MASKINPORTEN_JWKS_URI", stringType)]).toURL(),
                     issuer = properties[Key("MASKINPORTEN_ISSUER", stringType)],
-                    audienceClaim = "scope",
                 ),
             azure =
                 IssuerConfig(
@@ -60,7 +61,6 @@ internal object Config {
                     scope = properties[Key("AZURE_APP_CLIENT_ID", stringType)],
                     jwksUri = URI(properties[Key("AZURE_OPENID_CONFIG_JWKS_URI", stringType)]).toURL(),
                     issuer = properties[Key("AZURE_OPENID_CONFIG_ISSUER", stringType)],
-                    audienceClaim = "aud",
                 ),
             ressurs =
                 RessursConfig(
@@ -137,8 +137,13 @@ data class IssuerConfig(
     val scope: String,
     val jwksUri: URL,
     val issuer: String,
-    val audienceClaim: String,
-)
+) {
+    val jwkProvider =
+        JwkProviderBuilder(jwksUri)
+            .cached(10, 24, TimeUnit.HOURS)
+            .rateLimited(10, 1, TimeUnit.MINUTES)
+            .build()
+}
 
 data class RessursConfig(
     val minutterLevetidOpprettet: Long,

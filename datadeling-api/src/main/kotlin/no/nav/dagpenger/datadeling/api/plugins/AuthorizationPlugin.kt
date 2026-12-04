@@ -8,7 +8,7 @@ import io.ktor.server.auth.AuthenticationChecked
 import io.ktor.server.auth.jwt.JWTPrincipal
 import io.ktor.server.auth.principal
 import io.ktor.server.response.respond
-import no.nav.dagpenger.datadeling.api.config.applicationId
+import no.nav.dagpenger.datadeling.api.config.EntraIdPrinsipal
 
 private val sikkerlogger = KotlinLogging.logger("tjenestekall")
 private val logger = KotlinLogging.logger {}
@@ -45,25 +45,25 @@ val AuthorizationPlugin =
         val tilganger = pluginConfig.tilganger
         pluginConfig.apply {
             on(AuthenticationChecked) { call ->
-                val konsument = call.entraIdKonsument ?: error("forventer konsument")
+                val appPrinsipal = call.principal<EntraIdPrinsipal.AppPrinsipal>() ?: return@on
 
                 // azure-token-generator har ikke roller, men skal ha tilgang til alt for testing
                 // todo: Bør styres av konfigurasjon i fremtiden?
-                if (konsument.konsumentnavn == "dev-gcp:nais:azure-token-generator") {
+                if (appPrinsipal.navn == "dev-gcp:nais:azure-token-generator") {
                     return@on
                 }
 
-                val roller: Set<String> = konsument.roller
+                val roller: Set<String> = appPrinsipal.roller
                 if (roller.none { it in tilganger }) {
                     sikkerlogger.warn {
-                        "$konsument (${call.applicationId}) mangler tilgang til ${tilganger.joinToString(
+                        "${appPrinsipal.navn} (${appPrinsipal.applicationId}) mangler tilgang til ${tilganger.joinToString(
                             ", " ,
                             "'",
                             "'",
                         )}"
                     }
                     logger.warn {
-                        "Avslår kall fra $konsument uten nødvendig tilgang (se sikkerlogg for detaljer)"
+                        "Avslår kall fra ${appPrinsipal.navn} uten nødvendig tilgang (se sikkerlogg for detaljer)"
                     }
                     call.respond(HttpStatusCode.Forbidden)
                 }
