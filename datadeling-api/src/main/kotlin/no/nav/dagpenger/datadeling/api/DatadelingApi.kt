@@ -28,6 +28,7 @@ fun Application.datadelingApi(
     dagpengestatusService: DagpengestatusService,
     ressursService: RessursService,
     sakService: SakService,
+    tilgangsmaskin: Tilgangsmaskin,
 ) {
     // ContentNegotiation var tidligere satt opp av naisApp(); må installeres her nå som
     // vi kjører på ktor-appen RapidApplication setter opp selv.
@@ -42,8 +43,8 @@ fun Application.datadelingApi(
     routing {
         swaggerUI(path = "openapi", swaggerFile = "datadeling-api.yaml")
         afpPrivatRoutes(ressursService, perioderService)
-        dagpengerRoutes(perioderService, meldekortService, dagpengestatusService)
-        beregningerRoutes(beregningerService)
-        sakRoutes(sakService)
+        dagpengerRoutes(perioderService, meldekortService, dagpengestatusService, tilgangsmaskin)
+        beregningerRoutes(beregningerService, tilgangsmaskin)
+        sakRoutes(sakService, tilgangsmaskin)
     }
 }

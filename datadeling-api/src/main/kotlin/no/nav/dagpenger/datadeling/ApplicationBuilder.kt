@@ -17,6 +17,7 @@ import no.nav.dagpenger.behandling.PerioderService
 import no.nav.dagpenger.behandling.SammensattKonsument
 import no.nav.dagpenger.behandling.arena.ProxyClientArena
 import no.nav.dagpenger.datadeling.api.SakService
+import no.nav.dagpenger.datadeling.api.Tilgangsmaskin
 import no.nav.dagpenger.datadeling.api.datadelingApi
 import no.nav.dagpenger.datadeling.api.ressurs.LeaderElector
 import no.nav.dagpenger.datadeling.api.ressurs.RessursDao
@@ -59,7 +60,7 @@ internal class ApplicationBuilder(
     private val leaderElector = LeaderElector(config)
     private val ressursDao = RessursDao()
     private val ressursService = RessursService(ressursDao, leaderElector, config.ressurs)
-
+    private val tilgangsmaskin = Tilgangsmaskin()
     private val consumerProducerFactory = ConsumerProducerFactory(AivenConfig.default)
     private val rapidsConnection =
         RapidApplication
@@ -76,6 +77,7 @@ internal class ApplicationBuilder(
                             dagpengestatusService = dagpengestatusService,
                             ressursService = ressursService,
                             sakService = sakService,
+                            tilgangsmaskin = tilgangsmaskin,
                         )
                     }
                 },

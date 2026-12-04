@@ -18,12 +18,16 @@ import no.nav.dagpenger.datadeling.models.DatadelingRequestDTO
  *
  * **POC: Dette endepunktet er foreløpig en Proof of Concept og kan endres uten forvarsel.**
  */
-fun Route.beregningerRoutes(beregningerService: BeregningerService) {
+fun Route.beregningerRoutes(
+    beregningerService: BeregningerService,
+    tilgangsmaskin: Tilgangsmaskin,
+) {
     authenticate("azure") {
         route("/dagpenger/datadeling/v1/beregninger") {
             kreverTilgang(Tilgangsrolle.beregninger)
             post {
                 val request = call.receive<DatadelingRequestDTO>()
+                if (!håndhevAnsattilgang(tilgangsmaskin, request.personIdent)) return@post
                 val response = beregningerService.hentBeregninger(request)
                 call.respond(HttpStatusCode.OK, response)
             }

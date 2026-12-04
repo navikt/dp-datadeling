@@ -20,6 +20,7 @@ enum class SøknadsbehandlingTilstand {
 data class Søknadsbehandling(
     val søknadId: UUID,
     val sakId: UUID?,
+    val ident: String,
     val innsendt: LocalDateTime,
     val tilstand: SøknadsbehandlingTilstand,
     val utfall: String? = null,

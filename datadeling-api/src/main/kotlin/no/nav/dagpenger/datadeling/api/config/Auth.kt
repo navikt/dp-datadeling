@@ -55,6 +55,7 @@ sealed class EntraIdPrinsipal(
 
     class AnsattPrinsipal(
         jwt: JWTPrincipal,
+        val bearerToken: String,
     ) : EntraIdPrinsipal(jwt) {
         override val navn = requireNotNull(jwt.getClaim("NAVident", String::class))
     }

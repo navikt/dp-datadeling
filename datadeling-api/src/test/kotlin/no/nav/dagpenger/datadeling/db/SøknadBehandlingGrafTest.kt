@@ -62,7 +62,7 @@ class SøknadBehandlingGrafTest {
             innsending("$søknadId")
 
             graf.hent(ident) shouldBe
-                listOf(Søknadsbehandling(søknadId, null, innsendt, SøknadsbehandlingTilstand.Innsendt))
+                listOf(Søknadsbehandling(søknadId, null, ident, innsendt, SøknadsbehandlingTilstand.Innsendt))
             graf.hent(sakId) shouldBe emptyList()
         }
 
@@ -74,7 +74,15 @@ class SøknadBehandlingGrafTest {
             tilstand(SøknadsbehandlingTilstand.Ferdig, utfall = "Innvilgelse")
 
             val forventet =
-                Søknadsbehandling(søknadId, sakId, innsendt, SøknadsbehandlingTilstand.Ferdig, "Innvilgelse", behandlingId = behandlingId)
+                Søknadsbehandling(
+                    søknadId,
+                    sakId,
+                    ident,
+                    innsendt,
+                    SøknadsbehandlingTilstand.Ferdig,
+                    "Innvilgelse",
+                    behandlingId = behandlingId,
+                )
             graf.hent(ident) shouldBe listOf(forventet)
             graf.hent(sakId) shouldBe listOf(forventet)
         }
@@ -215,6 +223,7 @@ class SøknadBehandlingGrafTest {
                     Søknadsbehandling(
                         søknadId,
                         sakId,
+                        ident,
                         opprettet,
                         SøknadsbehandlingTilstand.Ferdig,
                         "Innvilgelse",
@@ -230,7 +239,14 @@ class SøknadBehandlingGrafTest {
 
             val forventet =
                 listOf(
-                    Søknadsbehandling(søknadId, sakId, opprettet, SøknadsbehandlingTilstand.UnderBehandling, behandlingId = behandlingId),
+                    Søknadsbehandling(
+                        søknadId,
+                        sakId,
+                        ident,
+                        opprettet,
+                        SøknadsbehandlingTilstand.UnderBehandling,
+                        behandlingId = behandlingId,
+                    ),
                 )
             graf.hent(ident) shouldBe forventet
             graf.hent(sakId) shouldBe forventet
@@ -263,7 +279,7 @@ class SøknadBehandlingGrafTest {
             opprettet()
 
             graf.hent(sakId) shouldBe
-                listOf(Søknadsbehandling(søknadId, sakId, opprettet, SøknadsbehandlingTilstand.Ferdig, behandlingId = behandlingId))
+                listOf(Søknadsbehandling(søknadId, sakId, ident, opprettet, SøknadsbehandlingTilstand.Ferdig, behandlingId = behandlingId))
         }
 
     @Test
