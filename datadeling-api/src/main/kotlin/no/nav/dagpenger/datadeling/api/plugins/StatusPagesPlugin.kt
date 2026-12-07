@@ -20,7 +20,9 @@ private val logger = KotlinLogging.logger { }
 fun Application.configureStatusPages() {
     install(StatusPages) {
         exception<BadRequestException> { call, cause ->
-            logger.warn { "Ugyldig forespørsel til ${call.request.httpMethod.value} ${call.request.path()}: ${cause.javaClass.simpleName}" }
+            logger.warn(
+                cause,
+            ) { "Ugyldig forespørsel til ${call.request.httpMethod.value} ${call.request.path()}: ${cause.javaClass.simpleName}" }
             call.respond(HttpStatusCode.BadRequest)
         }
         exception<NotFoundException> { call, _ -> call.respond(HttpStatusCode.NotFound) }
