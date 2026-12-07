@@ -1,5 +1,5 @@
 plugins {
-    id("ch.acanda.gradle.fabrikt") version "2.3.0"
+    id("ch.acanda.gradle.fabrikt") version "2.4.0"
     id("common")
     `java-library`
 }
