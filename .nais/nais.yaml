@@ -58,11 +58,13 @@ spec:
     outbound:
       rules:
         - application: dp-meldekort
+        - application: dp-stpeter
         - application: dp-arena-meldeplikt-adapter
         - application: logging
           namespace: nais-system
         - application: populasjonstilgangskontroll
           namespace: tilgangsmaskin
+
       external:
         - host: "{{ dpProxyHost }}"
   leaderElection: true
@@ -81,8 +83,8 @@ spec:
       value: "{{ dpProxyScope }}"
     - name: DP_DATADELING_URL
       value: https://{{ dpDatadelingHost }}
-    - name: TILGANGSMASKIN_SCOPE
-      value: "{{ tilgangsmaskinScope }}"
+    - name: ST_PETER_SCOPE
+      value: "{{ stPeterScope }}"
     - name: OBO_TOPIC
       value: "obo.ytelser-v1"
     - name: FEATURE_ARENA_PERIODER
