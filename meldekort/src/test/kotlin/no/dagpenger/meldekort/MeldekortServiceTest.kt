@@ -1,8 +1,16 @@
 package no.dagpenger.meldekort
 
-import com.github.tomakehurst.wiremock.WireMockServer
-import com.github.tomakehurst.wiremock.client.WireMock
-import kotlinx.coroutines.runBlocking
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
+import io.ktor.serialization.jackson3.jackson
+import io.ktor.server.response.respond
+import io.ktor.server.response.respondText
+import io.ktor.server.routing.get
+import io.ktor.server.routing.post
+import io.ktor.server.routing.routing
+import io.ktor.server.testing.ApplicationTestBuilder
+import io.ktor.server.testing.testApplication
 import no.nav.dagpenger.datadeling.models.DatadelingRequestDTO
 import no.nav.dagpenger.datadeling.models.MeldekortDTO
 import no.nav.dagpenger.datadeling.models.MeldekortDTOStatusDTO
@@ -17,216 +25,187 @@ import no.nav.dagpenger.meldekort.MeldepliktAdapterClient
 import no.nav.dagpenger.meldekort.Periode
 import no.nav.dagpenger.meldekort.Rapporteringsperiode
 import no.nav.dagpenger.meldekort.RapporteringsperiodeStatus
-import org.junit.jupiter.api.AfterAll
-import org.junit.jupiter.api.BeforeAll
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.assertThrows
 import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.cfg.DateTimeFeature
 import java.time.LocalDate
 import java.util.UUID
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class MeldekortServiceTest {
     private val ident = "01020312345"
-    private val dpMeldekortClient =
-        DpMeldekortClient(
-            dpMeldekortUrl = "http://localhost:8093",
-            tokenProvider = { "token" },
-        )
-    private val meldepliktAdapterClient =
-        MeldepliktAdapterClient(
-            dpMeldepliktAdapterUrl = "http://localhost:8093",
-            tokenProvider = { "token" },
-        )
-    private val meldekortService = MeldekortService(dpMeldekortClient, meldepliktAdapterClient)
 
-    companion object {
-        private lateinit var proxyMockServer: WireMockServer
+    @Test
+    fun `ingen meldekort fra dp-meldekort`() =
+        testApplication {
+            val fom = LocalDate.now().minusDays(14)
+            val tom = LocalDate.now()
+            val request = enDatadelingRequest(fom, tom)
 
-        @BeforeAll
-        @JvmStatic
-        fun setupServer() {
-            proxyMockServer =
-                WireMockServer(8093).also {
-                    it.start()
+            val meldekortService = mockMeldekortService(emptyList())
+
+            val response = meldekortService.hentMeldekort(request)
+
+            assertEquals(emptyList(), response)
+        }
+
+    @Test
+    fun `ett meldekort fra dp-meldekort`() =
+        testApplication {
+            val fom = LocalDate.now().minusDays(14)
+            val tom = LocalDate.now()
+            val request = enDatadelingRequest(fom, tom)
+
+            val meldekort =
+                listOf(
+                    opprettMeldekort(LocalDate.now().minusDays(14)),
+                )
+            val meldekortService = mockMeldekortService(meldekort)
+
+            val response = meldekortService.hentMeldekort(request)
+
+            assertEquals(meldekort, response)
+        }
+
+    @Test
+    fun `flere meldekort fra dp-meldekort`() =
+        testApplication {
+            val fom = LocalDate.now().minusDays(14)
+            val tom = LocalDate.now()
+            val request = enDatadelingRequest(fom, tom)
+
+            val meldekort =
+                listOf(
+                    opprettMeldekort(LocalDate.now().minusDays(42)),
+                    opprettMeldekort(LocalDate.now().minusDays(28)),
+                    opprettMeldekort(LocalDate.now().minusDays(14)),
+                )
+            val meldekortService = mockMeldekortService(meldekort)
+
+            val response = meldekortService.hentMeldekort(request)
+
+            assertEquals(meldekort, response)
+        }
+
+    @Test
+    fun `ett innsendt meldekort fra arena-meldeplikt-adapter`() =
+        testApplication {
+            val fom = LocalDate.now().minusDays(14)
+            val tom = LocalDate.now()
+            val request = enDatadelingRequest(fom, tom)
+
+            val innsendt =
+                listOf(
+                    opprettRapporteringsperiode(
+                        id = 1,
+                        status = RapporteringsperiodeStatus.Innsendt,
+                        fraOgMed = fom,
+                        mottattDato = tom.minusDays(1),
+                        registrertArbeidssoker = true,
+                    ),
+                )
+            val meldekortService = mockMeldekortService(emptyList(), innsendt)
+
+            val response = meldekortService.hentMeldekort(request)
+
+            sjekkInnsendt(innsendt[0], response[0])
+        }
+
+    @Test
+    fun `ett meldekort til utfylling fra arena-meldeplikt-adapter`() =
+        testApplication {
+            val fom = LocalDate.now().minusDays(14)
+            val tom = LocalDate.now()
+            val request = enDatadelingRequest(fom, tom)
+
+            val tilUtfylling =
+                listOf(
+                    opprettRapporteringsperiode(
+                        id = 2,
+                        status = RapporteringsperiodeStatus.TilUtfylling,
+                        fraOgMed = fom,
+                    ),
+                )
+            val meldekortService = mockMeldekortService(emptyList(), emptyList(), tilUtfylling)
+
+            val response = meldekortService.hentMeldekort(request)
+
+            sjekkTilUtfylling(tilUtfylling[0], response[0])
+        }
+
+    @Test
+    fun `meldekort både innsendt og til utfylling fra arena-meldeplikt-adapter`() =
+        testApplication {
+            val fom = LocalDate.now().minusDays(14)
+            val tom = LocalDate.now()
+            val request = enDatadelingRequest(fom)
+
+            val innsendt =
+                listOf(
+                    opprettRapporteringsperiode(
+                        id = 1,
+                        status = RapporteringsperiodeStatus.Innsendt,
+                        fraOgMed = fom,
+                        mottattDato = tom.minusDays(1),
+                        registrertArbeidssoker = true,
+                    ),
+                    opprettRapporteringsperiode(
+                        id = 3,
+                        status = RapporteringsperiodeStatus.Innsendt,
+                        fraOgMed = fom,
+                        mottattDato = tom.minusDays(1),
+                        registrertArbeidssoker = true,
+                        begrunnelseEndring = "Begrunnelse",
+                    ),
+                )
+            val tilUtfylling =
+                listOf(
+                    opprettRapporteringsperiode(
+                        id = 2,
+                        status = RapporteringsperiodeStatus.TilUtfylling,
+                        fraOgMed = tom,
+                    ),
+                )
+            val meldekortService = mockMeldekortService(emptyList(), innsendt, tilUtfylling)
+
+            val response = meldekortService.hentMeldekort(request)
+
+            assertEquals(3, response.size)
+
+            sjekkInnsendt(innsendt[0], response[0])
+            sjekkInnsendt(innsendt[1], response[1], "1")
+            sjekkTilUtfylling(tilUtfylling[0], response[2])
+        }
+
+    @Test
+    fun `NoContent fra arena-meldeplikt-adapter gir tom liste`() =
+        testApplication {
+            val fom = LocalDate.now().minusDays(28)
+            val request = enDatadelingRequest(fom)
+
+            val meldekortService = mockMeldekortService(emptyList())
+
+            val response = meldekortService.hentMeldekort(request)
+
+            assertEquals(0, response.size)
+        }
+
+    @Test
+    fun `feil fra arena-meldeplikt-adapter gir exception`() =
+        testApplication {
+            val fom = LocalDate.now().minusDays(42)
+            val request = enDatadelingRequest(fom)
+
+            val meldekortService = mockMeldekortService(emptyList())
+
+            val exception =
+                assertFailsWith<RuntimeException> {
+                    meldekortService.hentMeldekort(request)
                 }
+
+            assertEquals("Klarte ikke å hente innsendte meldekort", exception.message)
         }
-
-        @AfterAll
-        @JvmStatic
-        fun tearDownServer() {
-            proxyMockServer.shutdownServer()
-        }
-    }
-
-    @BeforeEach
-    fun beforeEach() {
-        proxyMockServer.resetAll()
-    }
-
-    @Test
-    fun `ingen meldekort fra dp-meldekort`() {
-        val fom = LocalDate.now().minusDays(14)
-        val tom = LocalDate.now()
-        val request = enDatadelingRequest(fom, tom)
-
-        mockResponse(emptyList())
-
-        val response = runBlocking { meldekortService.hentMeldekort(request) }
-
-        assertEquals(emptyList(), response)
-    }
-
-    @Test
-    fun `ett meldekort fra dp-meldekort`() {
-        val fom = LocalDate.now().minusDays(14)
-        val tom = LocalDate.now()
-        val request = enDatadelingRequest(fom, tom)
-
-        val meldekort =
-            listOf(
-                opprettMeldekort(LocalDate.now().minusDays(14)),
-            )
-        mockResponse(meldekort)
-
-        val response = runBlocking { meldekortService.hentMeldekort(request) }
-
-        assertEquals(meldekort, response)
-    }
-
-    @Test
-    fun `flere meldekort fra dp-meldekort`() {
-        val fom = LocalDate.now().minusDays(14)
-        val tom = LocalDate.now()
-        val request = enDatadelingRequest(fom, tom)
-
-        val meldekort =
-            listOf(
-                opprettMeldekort(LocalDate.now().minusDays(42)),
-                opprettMeldekort(LocalDate.now().minusDays(28)),
-                opprettMeldekort(LocalDate.now().minusDays(14)),
-            )
-        mockResponse(meldekort)
-
-        val response = runBlocking { meldekortService.hentMeldekort(request) }
-
-        assertEquals(meldekort, response)
-    }
-
-    @Test
-    fun `ett innsendt meldekort fra arena-meldeplikt-adapter`() {
-        val fom = LocalDate.now().minusDays(14)
-        val tom = LocalDate.now()
-        val request = enDatadelingRequest(fom, tom)
-
-        val innsendt =
-            listOf(
-                opprettRapporteringsperiode(
-                    id = 1,
-                    status = RapporteringsperiodeStatus.Innsendt,
-                    fraOgMed = fom,
-                    mottattDato = tom.minusDays(1),
-                    registrertArbeidssoker = true,
-                ),
-            )
-        mockResponse(emptyList(), innsendt)
-
-        val response = runBlocking { meldekortService.hentMeldekort(request) }
-
-        sjekkInnsendt(innsendt[0], response[0])
-    }
-
-    @Test
-    fun `ett meldekort til utfylling fra arena-meldeplikt-adapter`() {
-        val fom = LocalDate.now().minusDays(14)
-        val tom = LocalDate.now()
-        val request = enDatadelingRequest(fom, tom)
-
-        val tilUtfylling =
-            listOf(
-                opprettRapporteringsperiode(
-                    id = 2,
-                    status = RapporteringsperiodeStatus.TilUtfylling,
-                    fraOgMed = fom,
-                ),
-            )
-        mockResponse(emptyList(), emptyList(), tilUtfylling)
-
-        val response = runBlocking { meldekortService.hentMeldekort(request) }
-
-        sjekkTilUtfylling(tilUtfylling[0], response[0])
-    }
-
-    @Test
-    fun `meldekort både innsendt og til utfylling fra arena-meldeplikt-adapter`() {
-        val fom = LocalDate.now().minusDays(14)
-        val tom = LocalDate.now()
-        val request = enDatadelingRequest(fom)
-
-        val innsendt =
-            listOf(
-                opprettRapporteringsperiode(
-                    id = 1,
-                    status = RapporteringsperiodeStatus.Innsendt,
-                    fraOgMed = fom,
-                    mottattDato = tom.minusDays(1),
-                    registrertArbeidssoker = true,
-                ),
-                opprettRapporteringsperiode(
-                    id = 3,
-                    status = RapporteringsperiodeStatus.Innsendt,
-                    fraOgMed = fom,
-                    mottattDato = tom.minusDays(1),
-                    registrertArbeidssoker = true,
-                    begrunnelseEndring = "Begrunnelse",
-                ),
-            )
-        val tilUtfylling =
-            listOf(
-                opprettRapporteringsperiode(
-                    id = 2,
-                    status = RapporteringsperiodeStatus.TilUtfylling,
-                    fraOgMed = tom,
-                ),
-            )
-        mockResponse(emptyList(), innsendt, tilUtfylling)
-
-        val response = runBlocking { meldekortService.hentMeldekort(request) }
-
-        assertEquals(3, response.size)
-
-        sjekkInnsendt(innsendt[0], response[0])
-        sjekkInnsendt(innsendt[1], response[1], "1")
-        sjekkTilUtfylling(tilUtfylling[0], response[2])
-    }
-
-    @Test
-    fun `NoContent fra arena-meldeplikt-adapter gir tom liste`() {
-        val fom = LocalDate.now().minusDays(28)
-        val request = enDatadelingRequest(fom)
-
-        mockResponse(emptyList())
-
-        val response = runBlocking { meldekortService.hentMeldekort(request) }
-
-        assertEquals(0, response.size)
-    }
-
-    @Test
-    fun `feil fra arena-meldeplikt-adapter gir exception`() {
-        val fom = LocalDate.now().minusDays(42)
-        val request = enDatadelingRequest(fom)
-
-        mockResponse(emptyList())
-
-        val exception =
-            assertThrows<RuntimeException> {
-                runBlocking { meldekortService.hentMeldekort(request) }
-            }
-
-        assertEquals("Klarte ikke å hente innsendte meldekort", exception.message)
-    }
 
     private fun opprettMeldekort(fraOgMed: LocalDate) =
         MeldekortDTO(
@@ -332,55 +311,66 @@ class MeldekortServiceTest {
         assertEquals(null, actual.meldedato)
     }
 
-    private fun mockResponse(
+    private fun ApplicationTestBuilder.mockMeldekortService(
         dpMeldekortResponse: List<MeldekortDTO>,
         meldepliktAdapterInnsendteResponse: List<Rapporteringsperiode> = emptyList(),
         meldepliktAdapterTilUtfyllingResponse: List<Rapporteringsperiode> = emptyList(),
-        delayMs: Int = 0,
-    ) {
-        proxyMockServer.stubFor(
-            WireMock
-                .post(WireMock.urlEqualTo("/datadeling/meldekort"))
-                .willReturn(
-                    WireMock
-                        .jsonResponse(
-                            ObjectMapper().writeValueAsString(dpMeldekortResponse),
-                            200,
-                        ).withFixedDelay(delayMs),
-                ),
-        )
-        proxyMockServer.stubFor(
-            WireMock
-                .get(WireMock.urlEqualTo("/sendterapporteringsperioder?antallMeldeperioder=1"))
-                .willReturn(
-                    WireMock
-                        .jsonResponse(
-                            ObjectMapper().writeValueAsString(meldepliktAdapterInnsendteResponse),
-                            200,
-                        ).withFixedDelay(delayMs),
-                ),
-        )
-        proxyMockServer.stubFor(
-            WireMock
-                .get(WireMock.urlEqualTo("/sendterapporteringsperioder?antallMeldeperioder=2"))
-                .willReturn(
-                    WireMock
-                        .jsonResponse(
-                            "",
-                            204,
-                        ).withFixedDelay(delayMs),
-                ),
-        )
-        proxyMockServer.stubFor(
-            WireMock
-                .get(WireMock.urlEqualTo("/rapporteringsperioder"))
-                .willReturn(
-                    WireMock
-                        .jsonResponse(
-                            ObjectMapper().writeValueAsString(meldepliktAdapterTilUtfyllingResponse),
-                            200,
-                        ).withFixedDelay(delayMs),
-                ),
+    ): MeldekortService {
+        val dpMeldekortUrl = "http://dp-meldekort"
+        val meldepliktAdapterUrl = "http://dp-meldeplikt-adapter"
+        val objectMapper = ObjectMapper()
+
+        externalServices {
+            hosts(dpMeldekortUrl) {
+                routing {
+                    post("/datadeling/meldekort") {
+                        call.respondText(objectMapper.writeValueAsString(dpMeldekortResponse), ContentType.Application.Json)
+                    }
+                }
+            }
+            hosts(meldepliktAdapterUrl) {
+                routing {
+                    get("/sendterapporteringsperioder") {
+                        when (call.request.queryParameters["antallMeldeperioder"]) {
+                            "1" ->
+                                call.respondText(
+                                    objectMapper.writeValueAsString(meldepliktAdapterInnsendteResponse),
+                                    ContentType.Application.Json,
+                                )
+                            "2" -> call.respond(HttpStatusCode.NoContent)
+                            else -> call.respond(HttpStatusCode.NotFound)
+                        }
+                    }
+                    get("/rapporteringsperioder") {
+                        call.respondText(
+                            objectMapper.writeValueAsString(meldepliktAdapterTilUtfyllingResponse),
+                            ContentType.Application.Json,
+                        )
+                    }
+                }
+            }
+        }
+
+        val httpClient =
+            createClient {
+                install(ContentNegotiation) {
+                    jackson {
+                        disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
+                    }
+                }
+            }
+
+        return MeldekortService(
+            DpMeldekortClient(
+                dpMeldekortUrl = dpMeldekortUrl,
+                tokenProvider = { "token" },
+                httpClient = httpClient,
+            ),
+            MeldepliktAdapterClient(
+                dpMeldepliktAdapterUrl = meldepliktAdapterUrl,
+                tokenProvider = { "token" },
+                httpClient = httpClient,
+            ),
         )
     }
 

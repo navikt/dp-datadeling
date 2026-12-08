@@ -7,5 +7,5 @@ dependencies {
     implementation(project(path = ":dato"))
     implementation(project(path = ":ktor-client"))
     implementation(libs.kotlin.logging)
-    testImplementation("com.github.tomakehurst:wiremock-standalone:3.0.1")
+    testImplementation(libs.ktor.server.test.host)
 }

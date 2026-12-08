@@ -1,5 +1,6 @@
 package no.nav.dagpenger.meldekort
 
+import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.header
@@ -14,9 +15,10 @@ import no.nav.dagpenger.ktor.client.defaultHttpClient
 class DpMeldekortClient(
     private val dpMeldekortUrl: String,
     private val tokenProvider: () -> String,
+    private val httpClient: HttpClient = defaultHttpClient,
 ) {
     suspend fun hentMeldekort(request: DatadelingRequestDTO) =
-        defaultHttpClient
+        httpClient
             .post("$dpMeldekortUrl/datadeling/meldekort") {
                 bearerAuth(tokenProvider.invoke())
                 header(HttpHeaders.Accept, ContentType.Application.Json)

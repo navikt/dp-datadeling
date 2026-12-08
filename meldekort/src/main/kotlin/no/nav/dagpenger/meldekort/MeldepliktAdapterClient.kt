@@ -1,6 +1,7 @@
 package no.nav.dagpenger.meldekort
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
@@ -25,6 +26,7 @@ import kotlin.math.ceil
 class MeldepliktAdapterClient(
     private val dpMeldepliktAdapterUrl: String,
     private val tokenProvider: () -> String,
+    private val httpClient: HttpClient = defaultHttpClient,
 ) {
     private val logger = KotlinLogging.logger {}
     private val sikkerlogger = KotlinLogging.logger("tjenestekall")
@@ -61,7 +63,7 @@ class MeldepliktAdapterClient(
             logger.info { "Henter $antallMeldeperioder innsendte meldekort fra Arena" }
             sikkerlogger.info { "Henter $antallMeldeperioder innsendte meldekort fra Arena for ident $ident" }
             val response =
-                defaultHttpClient
+                httpClient
                     .get("$dpMeldepliktAdapterUrl/sendterapporteringsperioder") {
                         bearerAuth(tokenProvider.invoke())
                         header(HttpHeaders.Accept, ContentType.Application.Json)
@@ -98,7 +100,7 @@ class MeldepliktAdapterClient(
             logger.info { "Henter meldekort fra Arena som ikke er sendt inn" }
             sikkerlogger.info { "Henter meldekort fra Arena som ikke er sendt inn for ident $ident" }
             val response =
-                defaultHttpClient
+                httpClient
                     .get("$dpMeldepliktAdapterUrl/rapporteringsperioder") {
                         bearerAuth(tokenProvider.invoke())
                         header(HttpHeaders.Accept, ContentType.Application.Json)
