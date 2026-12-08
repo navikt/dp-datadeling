@@ -3,7 +3,6 @@ package no.nav.dagpenger.datadeling.api
 import io.ktor.client.request.request
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.auth.authenticate
-import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.RoutingCall
@@ -12,7 +11,6 @@ import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import no.nav.dagpenger.datadeling.api.config.Tilgangsrolle
 import no.nav.dagpenger.datadeling.api.plugins.kreverTilgang
-import no.nav.dagpenger.datadeling.models.DatadelingRequestDTO
 import no.nav.dagpenger.datadeling.models.SakInkluderDTO
 import java.time.LocalDate
 import java.util.UUID
@@ -31,7 +29,7 @@ fun Route.sakRoutes(
             post {
                 val inkluder = call.valgteInkluder() ?: return@post call.respond(HttpStatusCode.BadRequest)
                 val dato = call.valgtDato() ?: return@post call.respond(HttpStatusCode.BadRequest)
-                val request = call.receive<DatadelingRequestDTO>()
+                val request = call.receiveDatadelingRequest()
                 if (!håndhevAnsattilgang(tilgangsmaskin, request.personIdent)) return@post
                 call.respond(HttpStatusCode.OK, sakService.hentSaker(request, inkluder, dato.verdi))
             }

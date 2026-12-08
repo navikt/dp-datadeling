@@ -2,7 +2,6 @@ package no.nav.dagpenger.datadeling.api
 
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.auth.authenticate
-import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.post
@@ -10,7 +9,6 @@ import io.ktor.server.routing.route
 import no.nav.dagpenger.behandling.BeregningerService
 import no.nav.dagpenger.datadeling.api.config.Tilgangsrolle
 import no.nav.dagpenger.datadeling.api.plugins.kreverTilgang
-import no.nav.dagpenger.datadeling.models.DatadelingRequestDTO
 
 /**
  * Routes for beregninger (utbetalingsdetaljer).
@@ -26,7 +24,7 @@ fun Route.beregningerRoutes(
         route("/dagpenger/datadeling/v1/beregninger") {
             kreverTilgang(Tilgangsrolle.beregninger)
             post {
-                val request = call.receive<DatadelingRequestDTO>()
+                val request = call.receiveDatadelingRequest()
                 if (!håndhevAnsattilgang(tilgangsmaskin, request.personIdent)) return@post
                 val response = beregningerService.hentBeregninger(request)
                 call.respond(HttpStatusCode.OK, response)

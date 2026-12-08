@@ -9,6 +9,7 @@ import io.ktor.client.plugins.logging.Logging
 import io.ktor.serialization.jackson3.jackson
 import tools.jackson.databind.DeserializationFeature
 import tools.jackson.databind.cfg.DateTimeFeature
+import kotlin.time.Duration.Companion.milliseconds
 
 val defaultHttpClient =
     HttpClient {
@@ -28,7 +29,7 @@ val defaultHttpClient =
 
 fun HttpClientConfig<*>.installRetryClient(
     maksRetries: Int = 5,
-    delayFunc: suspend (Long) -> Unit = { kotlinx.coroutines.delay(it) },
+    delayFunc: suspend (Long) -> Unit = { kotlinx.coroutines.delay(it.milliseconds) },
 ) {
     install(HttpRequestRetry) {
         delay { delayFunc(it) }

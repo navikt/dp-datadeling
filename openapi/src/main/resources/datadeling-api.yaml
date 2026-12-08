@@ -317,7 +317,8 @@ components:
       properties:
         personIdent:
           type: string
-          description: Personens fødselsnummer eller D-nummer
+          pattern: '^[0-9]{11}$'
+          description: Personens fødselsnummer eller D-nummer. Må bestå av akkurat 11 sifre.
         fraOgMedDato:
           type: string
           format: date

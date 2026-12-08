@@ -31,6 +31,7 @@ import no.nav.dagpenger.datadeling.models.FagsystemDTO
 import no.nav.dagpenger.datadeling.models.PeriodeDTO
 import no.nav.dagpenger.datadeling.models.YtelseTypeDTO
 import no.nav.dagpenger.datadeling.objectMapper
+import no.nav.dagpenger.datadeling.testutil.FNR
 import no.nav.dagpenger.dato.januar
 import org.awaitility.kotlin.await
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -52,7 +53,7 @@ class RessursE2ETest {
                         )
                     } returns
                         DatadelingResponseDTO(
-                            personIdent = "123",
+                            personIdent = FNR,
                             perioder =
                                 listOf(
                                     PeriodeDTO(
@@ -67,7 +68,7 @@ class RessursE2ETest {
 
             val response =
                 DatadelingResponseDTO(
-                    personIdent = "123",
+                    personIdent = FNR,
                     perioder =
                         listOf(
                             PeriodeDTO(
@@ -93,7 +94,7 @@ class RessursE2ETest {
             testEndepunkter(perioderService = perioderService, ressursService = ressursService) {
                 val response =
                     DatadelingResponseDTO(
-                        personIdent = "123",
+                        personIdent = FNR,
                         perioder =
                             listOf(
                                 PeriodeDTO(
@@ -139,7 +140,7 @@ class RessursE2ETest {
                           "uuid": "$uuid",
                           "status": "FERDIG",
                           "response": {
-                            "personIdent": "123",
+                            "personIdent": "$FNR",
                             "perioder": [
                               {
                                 "fraOgMedDato": "2023-01-10",

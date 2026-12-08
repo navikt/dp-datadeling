@@ -8,6 +8,7 @@ import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.plugins.NotFoundException
 import io.ktor.server.plugins.UnsupportedMediaTypeException
 import io.ktor.server.plugins.statuspages.StatusPages
+import io.ktor.server.request.ContentTransformationException
 import io.ktor.server.request.httpMethod
 import io.ktor.server.request.path
 import io.ktor.server.response.respond
@@ -26,6 +27,7 @@ fun Application.configureStatusPages() {
             call.respond(HttpStatusCode.BadRequest)
         }
         exception<NotFoundException> { call, _ -> call.respond(HttpStatusCode.NotFound) }
+        exception<ContentTransformationException> { call, _ -> call.respond(HttpStatusCode.BadRequest) }
         exception<UnsupportedMediaTypeException> { call, _ -> call.respond(HttpStatusCode.UnsupportedMediaType) }
 
         exception<Throwable> { call, cause ->

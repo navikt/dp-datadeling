@@ -19,7 +19,6 @@ import no.nav.dagpenger.datadeling.api.config.Tilgangsrolle
 import no.nav.dagpenger.datadeling.api.plugins.kreverTilgang
 import no.nav.dagpenger.datadeling.defaultLogger
 import no.nav.dagpenger.datadeling.models.DagpengestatusRequestDTO
-import no.nav.dagpenger.datadeling.models.DatadelingRequestDTO
 import no.nav.dagpenger.datadeling.objectMapper
 import no.nav.dagpenger.meldekort.MeldekortService
 
@@ -60,7 +59,7 @@ private fun Route.perioderRoute(
     route("/perioder") {
         kreverTilgang(Tilgangsrolle.rettighetsperioder)
         post {
-            val request = call.receive<DatadelingRequestDTO>()
+            val request = call.receiveDatadelingRequest()
             if (!håndhevAnsattilgang(tilgangsmaskin, request.personIdent)) return@post
             val response = perioderService.hentDagpengeperioder(request)
 
@@ -76,7 +75,7 @@ private fun Route.meldekortRoute(
     route("/meldekort") {
         kreverTilgang(Tilgangsrolle.meldekort)
         post {
-            val request = call.receive<DatadelingRequestDTO>()
+            val request = call.receiveDatadelingRequest()
             if (!håndhevAnsattilgang(tilgangsmaskin, request.personIdent)) return@post
             try {
                 val response = meldekortService.hentMeldekort(request)
