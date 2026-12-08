@@ -1,6 +1,5 @@
 package no.nav.dagpenger.datadeling.api
 
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
 import io.mockk.Called
 import io.mockk.coEvery
@@ -13,7 +12,6 @@ import no.nav.dagpenger.datadeling.api.TestApplication.issueMaskinportenToken
 import no.nav.dagpenger.datadeling.api.TestApplication.testEndepunkter
 import no.nav.dagpenger.datadeling.api.config.Tilgangsrolle
 import no.nav.dagpenger.datadeling.api.ressurs.RessursService
-import no.nav.dagpenger.datadeling.objectMapper
 import no.nav.dagpenger.datadeling.testPost
 import no.nav.dagpenger.datadeling.testutil.enDatadelingRequest
 import no.nav.dagpenger.datadeling.testutil.enDatadelingResponse
