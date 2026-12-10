@@ -10,5 +10,5 @@ repositories {
 
 dependencies {
     implementation(kotlin("gradle-plugin"))
-    implementation("org.jlleitschuh.gradle:ktlint-gradle:15.0.0")
+    implementation("org.jlleitschuh.gradle:ktlint-gradle:15.0.1")
 }
