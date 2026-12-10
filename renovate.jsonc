@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "timezone": "Europe/Oslo",
+  "platformAutomerge": false,
+  "automergeSchedule": [
+    /*
+     * Hours (9-13). Covers every minute from 09:00 up to 13:59 (ending at 2:00 PM). Renovate requires * in the minutes field for at least one-hour granularity. [1]
+     * Workdays (1-5). Restricts runs to Monday through Friday.
+     * Timezone (Europe/Oslo). Ensures the schedule evaluates against local Norwegian time instead of the default UTC. [1]
+     * Month & Day Exclusions:
+     * 2,4,6-11: All days in February, April and June–November.
+     * 2-31 1: January, skipping the 1st.
+     * 1-24,27-28,30-31 3: March, skipping Easter the 25th, 26th and 29th 2027
+     * 2-5,7-16,18-31 5: May, skipping the 1st (Labor Day), 6th (Ascension Day 2027) and 17th (Constitution Day).
+     * 1-23,27-30 12: December, skipping the 24th–26th (Christmas) and 31st (New Year's Eve).
+     */
+    "* 9-13 * 2,4,6-11 1-5",
+    "* 9-13 2-31 1 1-5",
+    "* 9-13 1-24,27-28,30-31 3 1-5",
+    "* 9-13 2-5,7-16,18-31 5 1-5",
+    "* 9-13 1-23,27-30 12 1-5"
+  ]
+}
