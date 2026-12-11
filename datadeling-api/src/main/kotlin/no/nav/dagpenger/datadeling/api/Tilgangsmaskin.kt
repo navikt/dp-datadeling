@@ -5,6 +5,8 @@ import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.encodedPath
 import no.nav.dagpenger.datadeling.Config
@@ -17,17 +19,30 @@ class Tilgangsmaskin(
         bearerToken: String,
         ident: String,
     ): Boolean {
-        val obotoken = Config.obotokenTilgangsmaskin(bearerToken)
+        val identForesporsel =
+            IdentForesporsel(
+                ident = ident,
+                oppslagslogg = false,
+                application = "dp-datadeling",
+            )
+        val obotoken = Config.obotokenStPeter(bearerToken)
         val response =
             httpClient.post {
                 url {
-                    host = "populasjonstilgangskontroll.tilgangsmaskin"
-                    encodedPath = "/api/v1/kjerne"
+                    host = "dp-stpeter.teamdagpenger"
+                    encodedPath = "/api/v1/person"
                 }
+                header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
                 bearerAuth(obotoken)
-                header("API-versjon", "2")
-                setBody(ident)
+                setBody(identForesporsel)
             }
         return response.status == HttpStatusCode.NoContent
     }
 }
+
+private data class IdentForesporsel(
+    val ident: String,
+    val oppslagslogg: Boolean,
+    val application: String,
+    val originRoute: String? = null,
+)

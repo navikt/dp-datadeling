@@ -119,8 +119,7 @@ internal object Config {
             runBlocking { azureAdClient.clientCredentials(scope).access_token }!!
         }
 
-    fun obotokenTilgangsmaskin(token: String) =
-        azureAdClient.onBehalfOf(token, properties[Key("TILGANGSMASKIN_SCOPE", stringType)]).access_token!!
+    fun obotokenStPeter(token: String) = azureAdClient.onBehalfOf(token, properties[Key("ST_PETER_SCOPE", stringType)]).access_token!!
 
     fun asMap(): Map<String, String> =
         properties.list().reversed().fold(emptyMap()) { map, pair ->
