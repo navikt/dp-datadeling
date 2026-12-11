@@ -27,7 +27,7 @@ dependencies {
 
     // OpenTelemetry
     implementation("io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations:2.34.0")
-    implementation("io.opentelemetry:opentelemetry-api:1.68.0")
+    implementation("io.opentelemetry:opentelemetry-api:1.69.0")
 
     // Jackson
     implementation(libs.bundles.jackson)
