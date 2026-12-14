@@ -1,4 +1,4 @@
-val mockOauth2Version = "8.0.1"
+val mockOauth2Version = "8.1.0"
 
 plugins {
     id("common")
