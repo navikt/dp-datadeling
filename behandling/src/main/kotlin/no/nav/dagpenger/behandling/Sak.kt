@@ -17,8 +17,9 @@ class SakBehandling(
  * - Løpende: en periode er gyldig i dag (eller åpen). Den perioden er sakens gjeldende periode. Har perioden harRett=false
  *   og saken ellers har rett-perioder, er det en pause i en løpende sak.
  * - Avsluttet: alle periodene er slutt. Perioden som sluttet sist er gjeldende periode.
- * - TilBehandling: ellers, det vil si ingen perioder, eller bare fremtidige perioder uten at noen gjelder i dag.
- *   Saken har da ingen gjeldende periode, og hull før en fremtidig periode gir dermed aldri Løpende.
+ * - Avsluttet: også når saken aldri har gitt rett og ingen søknad venter på behandling (avslag, avbrutt eller trukket).
+ * - TilBehandling: ellers, det vil si en søknad venter på behandling, eller det bare finnes fremtidige perioder uten at noen
+ *   gjelder i dag. Saken har da ingen gjeldende periode, og hull før en fremtidig periode gir dermed aldri Løpende.
  */
 class Sak(
     val sakId: UUID,
@@ -40,6 +41,10 @@ class Sak(
     val sistEndret: LocalDateTime get() = sisteBehandling.opprettet
 
     val rettighetsperioder get() = sisteBehandling.resultat.rettighetsperioder.sortedBy { it.fraOgMed }
+
+    fun rettighetsperioderPå(dato: LocalDate) =
+        rettighetsperioder.filter { it.fraOgMed <= dato && (it.tilOgMed == null || it.tilOgMed!! >= dato) }
+
     val harRett: Boolean get() = gjeldendePeriode?.harRett ?: false
     private val gjeldendePeriode get() = periodeIDag ?: sisteAvsluttedePeriode
     val fraOgMed: LocalDate? get() = gjeldendePeriode?.fraOgMed
@@ -68,10 +73,11 @@ class Sak(
         runCatching { sisteBehandling.resultat.fastsattVanligArbeidstid }.getOrDefault(emptyList())
     }
 
-    fun status(): SakStatus =
+    fun status(harSøknadUnderBehandling: Boolean): SakStatus =
         when {
             periodeIDag != null && (periodeIDag.harRett || perioder.isNotEmpty()) -> SakStatus.LOEPENDE
             sisteAvsluttedePeriode != null -> SakStatus.AVSLUTTET
+            perioder.isEmpty() && !harSøknadUnderBehandling -> SakStatus.AVSLUTTET
             else -> SakStatus.TIL_BEHANDLING
         }
 }

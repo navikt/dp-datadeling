@@ -32,14 +32,15 @@ import java.util.UUID
 
 /**
  * En sak er en behandlingskjede (sakId). Både behandlingsresultat og søknadsbehandling_opprettet åpner en sak, og alle saker vises.
- * `soknader` fylles med alle søknadsbehandlinger i saken (nyeste først) når det finnes, ellers utelates feltet. innsendt er soknad.dato_innsendt
+ * `søknader` fylles med alle søknadsbehandlinger i saken (nyeste først) med include=søknader, ellers utelates feltet. innsendt er soknad.dato_innsendt
  * (innsending_ferdigstilt), eller @opprettet fra søknadsbehandling_opprettet hvis innsendingen ikke er registrert. Tilstand
  * kommer fra soknadsbehandling, og utfall er førteTil fra søknadsbehandling_ferdig. En søknad uten soknadsbehandling-rad er
  * Innsendt, men har ikke sak_id og vises derfor ikke i sak-lister.
  *
  * Status: gjeldende eller åpen harRett-periode i siste behandling gir Løpende, og når alle harRett-perioder er slutt gir
- * det Avsluttet (se Sak). Alt annet er TilBehandling: ingen behandlingsresultat ennå, avslag, bare fremtidige perioder,
- * eller avbrutte/trukne søknadsbehandlinger.
+ * det Avsluttet (se Sak). En sak uten harRett-perioder er også Avsluttet når ingen søknad er Innsendt eller UnderBehandling
+ * (avslag, avbrutte/trukne søknader). Alt annet er TilBehandling: en søknad venter på behandling, eller det finnes bare
+ * fremtidige perioder.
  */
 class SakService(
     private val behandlinger: BehandlingResultatRepositoryMedTolker,
@@ -103,35 +104,50 @@ class SakService(
         sakId: UUID,
         søknadsbehandlinger: List<Søknadsbehandling>,
         inkluder: Set<SakInkluderDTO>,
-    ) = SakTilBehandlingDTO(
-        sakId = sakId,
-        soknader = søknadsbehandlinger.tilDTO(),
-        meldekort = if (SakInkluderDTO.MELDEKORT in inkluder) emptyList() else null,
-    )
+    ): SakDTO {
+        val søknader = if (SakInkluderDTO.SØKNADER in inkluder) søknadsbehandlinger.tilDTO() else null
+        val meldekort = if (SakInkluderDTO.MELDEKORT in inkluder) emptyList<MeldekortDTO>() else null
+        return if (søknadsbehandlinger.harSøknadUnderBehandling()) {
+            SakTilBehandlingDTO(sakId = sakId, søknader = søknader, meldekort = meldekort)
+        } else {
+            SakAvsluttetDTO(
+                sakId = sakId,
+                søknader = søknader,
+                meldekort = meldekort,
+                rettighetsperioder = emptyList(),
+                sistEndret = søknadsbehandlinger.maxOf { it.sistEndret ?: it.innsendt },
+            )
+        }
+    }
+
+    private fun List<Søknadsbehandling>.harSøknadUnderBehandling() =
+        sistePerSøknad().any {
+            it.tilstand == SøknadsbehandlingTilstand.Innsendt || it.tilstand == SøknadsbehandlingTilstand.UnderBehandling
+        }
 
     private suspend fun Sak.tilDTO(
         inkluder: Set<SakInkluderDTO>,
         dato: LocalDate?,
         søknadsbehandlinger: List<Søknadsbehandling>,
     ): SakDTO {
-        val soknader = søknadsbehandlinger.takeIf { it.isNotEmpty() }?.tilDTO()
+        val søknader = if (SakInkluderDTO.SØKNADER in inkluder) søknadsbehandlinger.tilDTO() else null
         val meldekort = if (SakInkluderDTO.MELDEKORT in inkluder) hentMeldekort() else null
         val beregninger = if (SakInkluderDTO.BEREGNINGER in inkluder) beregninger.map { it.tilDTO() } else null
         val opplysninger = if (SakInkluderDTO.OPPLYSNINGER in inkluder) opplysninger(dato) else null
 
-        return when (status()) {
+        return when (status(søknadsbehandlinger.harSøknadUnderBehandling())) {
             SakStatus.TIL_BEHANDLING -> {
-                SakTilBehandlingDTO(sakId = sakId, soknader = soknader, meldekort = meldekort)
+                SakTilBehandlingDTO(sakId = sakId, søknader = søknader, meldekort = meldekort)
             }
 
             SakStatus.LOEPENDE -> {
                 SakLoependeDTO(
                     sakId = sakId,
-                    soknader = soknader,
+                    søknader = søknader,
                     meldekort = meldekort,
                     beregninger = beregninger,
                     opplysninger = opplysninger,
-                    rettighetsperioder = rettighetsperioderDTO(),
+                    rettighetsperioder = rettighetsperioderDTO(dato),
                     gjenstående = gjenstående(),
                     sistEndret = sistEndret,
                 )
@@ -140,11 +156,11 @@ class SakService(
             SakStatus.AVSLUTTET -> {
                 SakAvsluttetDTO(
                     sakId = sakId,
-                    soknader = soknader,
+                    søknader = søknader,
                     meldekort = meldekort,
                     beregninger = beregninger,
                     opplysninger = opplysninger,
-                    rettighetsperioder = rettighetsperioderDTO(),
+                    rettighetsperioder = rettighetsperioderDTO(dato),
                     sistEndret = sistEndret,
                 )
             }
@@ -180,8 +196,12 @@ class SakService(
                 )
             }
 
-    private fun Sak.rettighetsperioderDTO() =
-        rettighetsperioder.map { RettighetsperiodeDTO(fraOgMed = it.fraOgMed, tilOgMed = it.tilOgMed, harRett = it.harRett) }
+    private fun Sak.rettighetsperioderDTO(dato: LocalDate?) =
+        (
+            dato?.let {
+                rettighetsperioderPå(it)
+            } ?: rettighetsperioder
+        ).map { RettighetsperiodeDTO(fraOgMed = it.fraOgMed, tilOgMed = it.tilOgMed, harRett = it.harRett) }
 
     // Meldekort har ingen sakstilknytning, så de avgrenses til overlapp med sakens periode
     private suspend fun Sak.hentMeldekort(): List<MeldekortDTO> {

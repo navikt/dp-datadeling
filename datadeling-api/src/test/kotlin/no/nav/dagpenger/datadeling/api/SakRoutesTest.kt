@@ -183,6 +183,38 @@ class SakRoutesTest {
         }
 
     @Test
+    fun `gjelderFor avgrenser rettighetsperioder til perioden som gjelder`() =
+        testEndepunkter(sakService = sakService) {
+            val sak =
+                Sak(
+                    sakId,
+                    listOf(
+                        SakBehandling(
+                            opprettet,
+                            behandling(
+                                perioder =
+                                    listOf(
+                                        periode(idag.minusDays(60), idag.minusDays(31)),
+                                        periode(idag.minusDays(30), null),
+                                    ),
+                            ),
+                        ),
+                    ),
+                )
+            every { repository.hentSaker(any()) } returns listOf(sak)
+
+            suspend fun perioderFor(gjelderFor: LocalDate) =
+                objectMapper
+                    .readTree(
+                        client.testPost("$sakerUrl?gjelderFor=$gjelderFor", enDatadelingRequest(), token).bodyAsText(),
+                    )[0]["rettighetsperioder"]
+
+            perioderFor(idag.minusDays(40)).elementer().map { it["fraOgMed"].asString() } shouldBe listOf("${idag.minusDays(60)}")
+            perioderFor(idag).elementer().map { it["fraOgMed"].asString() } shouldBe listOf("${idag.minusDays(30)}")
+            perioderFor(idag.minusDays(90)).size() shouldBe 0
+        }
+
+    @Test
     fun `ugyldig dato gir 400`() =
         testEndepunkter(sakService = sakService) {
             client.testPost("$sakerUrl?include=opplysninger&gjelderFor=i-går", enDatadelingRequest(), token).status shouldBe
@@ -231,26 +263,26 @@ class SakRoutesTest {
         }
 
     @Test
-    fun `sak med resultat uten periode og uten søknader er TilBehandling uten soknader`() =
+    fun `sak med resultat uten periode og uten søknader er Avsluttet uten søknader`() =
         testEndepunkter(sakService = sakService) {
             every { repository.hentSaker(any()) } returns
                 listOf(Sak(sakId, listOf(SakBehandling(opprettet, behandling(perioder = emptyList())))))
 
             client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText() shouldEqualJson
-                """[{ "status": "TilBehandling", "sakId": "$sakId" }]"""
+                """[{ "status": "Avsluttet", "sakId": "$sakId", "rettighetsperioder": [], "sistEndret": "2024-03-01T12:00:00" }]"""
         }
 
     @Test
-    fun `sak med resultat uten periode og med avbrutt søknad er TilBehandling med søknaden`() =
+    fun `sak med resultat uten periode og med avbrutt søknad er Avsluttet med søknaden`() =
         testEndepunkter(sakService = sakService) {
             every { repository.hentSaker(any()) } returns
                 listOf(Sak(sakId, listOf(SakBehandling(opprettet, behandling(perioder = emptyList())))))
             graf.søknadsbehandlinger =
                 listOf(enSøknadsbehandling(sakId, SøknadsbehandlingTilstand.Avbrutt))
 
-            val sak = objectMapper.readTree(client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText())[0]
-            sak["status"].asString() shouldBe "TilBehandling"
-            sak["soknader"][0]["tilstand"].asString() shouldBe "Avbrutt"
+            val sak = objectMapper.readTree(client.testPost("$sakerUrl?include=søknader", enDatadelingRequest(), token).bodyAsText())[0]
+            sak["status"].asString() shouldBe "Avsluttet"
+            sak["søknader"][0]["tilstand"].asString() shouldBe "Avbrutt"
         }
 
     @Test
@@ -262,12 +294,12 @@ class SakRoutesTest {
             coEvery { meldekortService.hentMeldekort(any()) } returns emptyList()
 
             @Language("JSON")
-            client.testPost("$sakerUrl?include=meldekort,beregninger", enDatadelingRequest(), token).bodyAsText() shouldEqualJson
+            client.testPost("$sakerUrl?include=meldekort,beregninger,søknader", enDatadelingRequest(), token).bodyAsText() shouldEqualJson
                 """
                 [
                   {
                     "status": "TilBehandling", "sakId": "$sakId", "meldekort": [],
-                    "soknader": [
+                    "søknader": [
                       { "soknadId": "$søknadId", "innsendt": "2024-02-01T09:30:00", "tilstand": "UnderBehandling" }
                     ]
                   }
@@ -286,12 +318,12 @@ class SakRoutesTest {
                     enSøknadsbehandling(sakId),
                 )
 
-            val sak = objectMapper.readTree(client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText())[0]
+            val sak = objectMapper.readTree(client.testPost("$sakerUrl?include=søknader", enDatadelingRequest(), token).bodyAsText())[0]
             sak["status"].asString() shouldBe "Løpende"
-            sak["soknader"].elementer().map { it["soknadId"].asString() } shouldBe listOf("$søknadId", "$eldre")
-            sak["soknader"][0]["tilstand"].asString() shouldBe "UnderBehandling"
-            sak["soknader"][0].has("utfall") shouldBe false
-            sak["soknader"][1]["utfall"].asString() shouldBe "Innvilgelse"
+            sak["søknader"].elementer().map { it["soknadId"].asString() } shouldBe listOf("$søknadId", "$eldre")
+            sak["søknader"][0]["tilstand"].asString() shouldBe "UnderBehandling"
+            sak["søknader"][0].has("utfall") shouldBe false
+            sak["søknader"][1]["utfall"].asString() shouldBe "Innvilgelse"
         }
 
     @Test
@@ -411,24 +443,24 @@ class SakRoutesTest {
             graf.søknadsbehandlinger = listOf(enSøknadsbehandling(annenSakId))
 
             val forventet =
-                """{ "status": "TilBehandling", "sakId": "$annenSakId", "soknader": [{ "soknadId": "$søknadId", "innsendt": "2024-02-01T09:30:00", "tilstand": "UnderBehandling" }] }"""
-            client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText() shouldEqualJson "[$forventet]"
-            client.testGet("$sakerUrl/$annenSakId", token).bodyAsText() shouldEqualJson forventet
+                """{ "status": "TilBehandling", "sakId": "$annenSakId", "søknader": [{ "soknadId": "$søknadId", "innsendt": "2024-02-01T09:30:00", "tilstand": "UnderBehandling" }] }"""
+            client.testPost("$sakerUrl?include=søknader", enDatadelingRequest(), token).bodyAsText() shouldEqualJson "[$forventet]"
+            client.testGet("$sakerUrl/$annenSakId?include=søknader", token).bodyAsText() shouldEqualJson forventet
         }
 
     @Test
-    fun `kun avbrutt søknad uten resultat er likevel en sak med status TilBehandling`() =
+    fun `kun avbrutt søknad uten resultat er en avsluttet sak`() =
         testEndepunkter(sakService = sakService) {
             every { repository.hentSaker(any()) } returns emptyList()
             every { repository.hentSak(annenSakId) } returns null
             val avbrutt = listOf(enSøknadsbehandling(annenSakId, SøknadsbehandlingTilstand.Avbrutt))
             graf.søknadsbehandlinger = avbrutt
 
-            val sak = objectMapper.readTree(client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText())[0]
+            val sak = objectMapper.readTree(client.testPost("$sakerUrl?include=søknader", enDatadelingRequest(), token).bodyAsText())[0]
             sak["sakId"].asString() shouldBe "$annenSakId"
-            sak["status"].asString() shouldBe "TilBehandling"
-            sak["soknader"][0]["tilstand"].asString() shouldBe "Avbrutt"
-            client.testGet("$sakerUrl/$annenSakId", token).status shouldBe HttpStatusCode.OK
+            sak["status"].asString() shouldBe "Avsluttet"
+            sak["søknader"][0]["tilstand"].asString() shouldBe "Avbrutt"
+            client.testGet("$sakerUrl/$annenSakId?include=søknader", token).status shouldBe HttpStatusCode.OK
         }
 
     @Test
@@ -439,11 +471,11 @@ class SakRoutesTest {
             graf.søknadsbehandlinger =
                 listOf(utenSak, enSøknadsbehandling(annenSakId, SøknadsbehandlingTilstand.Innsendt))
 
-            val saker = objectMapper.readTree(client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText())
+            val saker = objectMapper.readTree(client.testPost("$sakerUrl?include=søknader", enDatadelingRequest(), token).bodyAsText())
 
             saker.size() shouldBe 1
             saker[0]["sakId"].asString() shouldBe "$annenSakId"
-            saker[0]["soknader"][0]["tilstand"].asString() shouldBe "Innsendt"
+            saker[0]["søknader"][0]["tilstand"].asString() shouldBe "Innsendt"
         }
 
     @Test
@@ -456,10 +488,10 @@ class SakRoutesTest {
                     enSøknadsbehandling(annenSakId, SøknadsbehandlingTilstand.UnderBehandling).copy(sistEndret = opprettet),
                 )
 
-            val sak = objectMapper.readTree(client.testPost(sakerUrl, enDatadelingRequest(), token).bodyAsText())[0]
+            val sak = objectMapper.readTree(client.testPost("$sakerUrl?include=søknader", enDatadelingRequest(), token).bodyAsText())[0]
 
-            sak["soknader"].size() shouldBe 1
-            sak["soknader"][0]["tilstand"].asString() shouldBe "UnderBehandling"
+            sak["søknader"].size() shouldBe 1
+            sak["søknader"][0]["tilstand"].asString() shouldBe "UnderBehandling"
         }
 
     @Test

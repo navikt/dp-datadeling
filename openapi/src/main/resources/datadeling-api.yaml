@@ -215,7 +215,7 @@ paths:
     post:
       description: |-
         Lister alle saker for en person. Responsen er tynn som standard;
-        bruk `include` for å ta med meldekort, beregninger og/eller opplysninger.
+        bruk `include` for å ta med søknader, meldekort, beregninger og/eller opplysninger.
       tags:
         - Internt
         - Sak
@@ -234,9 +234,10 @@ paths:
           in: query
           required: false
           description: |-
-            Kun for `include=opplysninger`. Uten gjelderFor returneres alle periodene til hver opplysning.
-            Med gjelderFor returneres én verdi per opplysning, den som gjelder på datoen (`null` hvis ingen verdi gjelder).
-            Har ingen effekt uten `include=opplysninger`.
+            Avgrenser svaret til en bestemt dato.
+            `rettighetsperioder` inneholder da bare perioden som gjelder på datoen (tom liste hvis ingen gjelder).
+            Med `include=opplysninger` returneres én verdi per opplysning, den som gjelder på datoen (`null` hvis ingen verdi gjelder);
+            uten gjelderFor returneres alle periodene til hver opplysning.
           schema:
             type: string
             format: date
@@ -262,7 +263,7 @@ paths:
     get:
       description: |-
         Henter én sak. Svaret er tynt som standard;
-        bruk `include` for å ta med meldekort, beregninger og/eller opplysninger.
+        bruk `include` for å ta med søknader, meldekort, beregninger og/eller opplysninger.
       tags:
         - Internt
         - Sak
@@ -286,9 +287,10 @@ paths:
           in: query
           required: false
           description: |-
-            Kun for `include=opplysninger`. Uten gjelderFor returneres alle periodene til hver opplysning.
-            Med gjelderFor returneres én verdi per opplysning, den som gjelder på datoen (`null` hvis ingen verdi gjelder).
-            Har ingen effekt uten `include=opplysninger`.
+            Avgrenser svaret til en bestemt dato.
+            `rettighetsperioder` inneholder da bare perioden som gjelder på datoen (tom liste hvis ingen gjelder).
+            Med `include=opplysninger` returneres én verdi per opplysning, den som gjelder på datoen (`null` hvis ingen verdi gjelder);
+            uten gjelderFor returneres alle periodene til hver opplysning.
           schema:
             type: string
             format: date
@@ -620,6 +622,7 @@ components:
     SakInkluder:
       type: string
       enum:
+        - søknader
         - meldekort
         - beregninger
         - opplysninger
@@ -673,8 +676,8 @@ components:
       properties:
         sakId:
           $ref: '#/components/schemas/SakId'
-        soknader:
-          description: Søknader i saken (nyeste først)
+        søknader:
+          description: Søknader i saken (nyeste først). Kun med include=søknader
           type: array
           items:
             $ref: '#/components/schemas/Soknad'
@@ -685,7 +688,7 @@ components:
             $ref: '#/components/schemas/Meldekort'
 
     SakTilBehandling:
-      description: Saken har ingen rettighetsperiode (ennå). Gjelder også saker uten behandlingsresultat og saker som ikke ga rett til dagpenger. Se soknader for søknadenes tilstand.
+      description: Minst én søknad venter på behandling (Innsendt eller UnderBehandling), eller rettigheten starter frem i tid. Gjelder også saker uten behandlingsresultat. Se søknader for søknadenes tilstand.
       allOf:
         - $ref: '#/components/schemas/SakBase'
         - type: object
@@ -710,7 +713,7 @@ components:
               type: string
               enum: [Løpende]
             rettighetsperioder:
-              description: Alle rettighetsperioder i saken, sortert på fraOgMed, inkludert perioder uten rett (pause)
+              description: Alle rettighetsperioder i saken, sortert på fraOgMed, inkludert perioder uten rett (pause). Med gjelderFor kun perioden som gjelder på datoen
               type: array
               items:
                 $ref: '#/components/schemas/Rettighetsperiode'
@@ -732,7 +735,9 @@ components:
               format: date-time
 
     SakAvsluttet:
-      description: Rettigheten er avsluttet
+      description: |-
+        Rettigheten er avsluttet, eller saken ga aldri rett (avslag, avbrutt eller trukket søknad) og ingen søknad venter på behandling.
+        Se søknader for å skille avslag fra avbrutt. rettighetsperioder er tom hvis saken aldri ga rett.
       allOf:
         - $ref: '#/components/schemas/SakBase'
         - type: object
@@ -745,7 +750,7 @@ components:
               type: string
               enum: [Avsluttet]
             rettighetsperioder:
-              description: Alle rettighetsperioder i saken, sortert på fraOgMed, inkludert perioder uten rett (pause)
+              description: Alle rettighetsperioder i saken, sortert på fraOgMed, inkludert perioder uten rett (pause). Med gjelderFor kun perioden som gjelder på datoen
               type: array
               items:
                 $ref: '#/components/schemas/Rettighetsperiode'
