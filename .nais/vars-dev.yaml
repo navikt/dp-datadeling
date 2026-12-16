@@ -11,7 +11,7 @@ dpMeldepliktAdapterHost: dp-arena-meldeplikt-adapter.teamdagpenger
 dpMeldepliktAdapterScope: api://dev-gcp.teamdagpenger.dp-arena-meldeplikt-adapter/.default
 dpProxyHost: dp-proxy.dev-fss-pub.nais.io
 dpProxyScope: api://dev-fss.teamdagpenger.dp-proxy/.default
-tilgangsmaskinScope: api://dev-gcp.tilgangsmaskin.populasjonstilgangskontroll/.default
+stPeterScope: api://dev-gcp.teamdagpenger.dp-stpeter/.default
 dpDatadelingHost: dp-datadeling.ekstern.dev.nav.no
 kafka_pool: nav-dev
 
