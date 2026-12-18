@@ -95,6 +95,12 @@ inbounds:
     permissions:
       roles:
         - "rettighetsperioder"
+  - application: tiltakspenger-saksbehandling-api
+    namespace: tpts
+    cluster: prod-gcp
+    permissions:
+      roles:
+        - "saker"
   - application: modiapersonoversikt-api
     namespace: personoversikt
     cluster: prod-gcp
