@@ -88,6 +88,7 @@ class BehandlingResultatJsonNodeTolker private constructor(
     override val gjenståendeSanksjon: Int? get() = laveste(GJENSTÅENDE_SANKSJON_OPPLYSNING)
     override val gjenståendeTidsbegrensetBortfall: Int? get() = laveste(GJENSTÅENDE_TIDSBEGRENSET_BORTFALL_OPPLYSNING)
 
+    override val dagpengeperiode: Int? get() = laveste(DAGPENGEPERIODE)
     override val antallBarn: List<Periodisert<Int>> get() = periodisert(ANTALL_BARN_OPPLYSNING) { it.takeIf(JsonNode::isNumber)?.asInt() }
     override val dagsats: List<Periodisert<Int>> get() = periodisert(SATS_OPPLYSNING) { it.takeIf(JsonNode::isNumber)?.asInt() }
     override val fastsattVanligArbeidstid: List<Periodisert<Double>>
@@ -132,6 +133,7 @@ class BehandlingResultatJsonNodeTolker private constructor(
                 UUID.fromString("0194881f-9444-7a73-a458-0af81c034d88") to Rettighetstype.FISK,
             )
 
+        private val DAGPENGEPERIODE = UUID.fromString("0194881f-943d-77a7-969c-147999f15459")
         private val GJENSTÅENDE_DAGER_OPPLYSNINGER = UUID.fromString("01992956-e349-76b1-8f68-c9d481df3a32")
         private val GJENSTÅENDE_SANKSJON_OPPLYSNING = UUID.fromString("76d9c243-228b-4359-9550-1ebbb7ba5cb5")
         private val GJENSTÅENDE_TIDSBEGRENSET_BORTFALL_OPPLYSNING = UUID.fromString("019df7d6-5159-7290-b8a1-9fc9edc58579")

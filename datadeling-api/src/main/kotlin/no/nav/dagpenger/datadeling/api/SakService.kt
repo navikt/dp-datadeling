@@ -149,6 +149,7 @@ class SakService(
                     opplysninger = opplysninger,
                     rettighetsperioder = rettighetsperioderDTO(dato),
                     gjenstående = gjenstående(),
+                    dagpengeperiode = dagpengeperiode ?: error("Dagpenge periode skal ikke kunne være null"),
                     sistEndret = sistEndret,
                 )
             }

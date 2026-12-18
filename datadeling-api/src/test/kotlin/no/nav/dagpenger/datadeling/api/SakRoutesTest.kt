@@ -125,6 +125,7 @@ class SakRoutesTest {
                       { "fraOgMed": "${idag.minusDays(30)}", "harRett": true }
                     ],
                     "gjenstående": { "dager": 258 },
+                    "dagpengeperiode": 104,
                     "sistEndret": "2024-03-01T12:00:00"
                   }
                 ]
@@ -150,6 +151,7 @@ class SakRoutesTest {
                       { "fraOgMed": "${idag.minusDays(30)}", "harRett": true }
                     ],
                     "gjenstående": { "dager": 258 },
+                    "dagpengeperiode": 104,
                     "sistEndret": "2024-03-01T12:00:00"
                   }
                 ]
@@ -538,6 +540,7 @@ class SakRoutesTest {
                 Periodisert<Int>(idag.minusDays(30), idag.minusDays(2), 1),
                 Periodisert<Int>(idag.minusDays(1), null, 2),
             )
+        override val dagpengeperiode = 104
     }
 
     private fun periode(

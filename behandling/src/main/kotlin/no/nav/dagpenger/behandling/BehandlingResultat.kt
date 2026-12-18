@@ -13,6 +13,7 @@ interface BehandlingResultat {
     // Opplysningene kan mangle i behandlingsresultatet, og teller nedover. Laveste verdi er gjeldende.
     val gjenståendeSanksjon: Int? get() = null
     val gjenståendeTidsbegrensetBortfall: Int? get() = null
+    val dagpengeperiode: Int? get() = null
 
     // Periodiserte opplysninger, sortert på fraOgMed. Tom liste hvis opplysningen mangler.
     val antallBarn: List<Periodisert<Int>> get() = emptyList()

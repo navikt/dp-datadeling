@@ -708,6 +708,7 @@ components:
             - status
             - rettighetsperioder
             - sistEndret
+            - dagpengeperiode
           properties:
             status:
               type: string
@@ -729,6 +730,9 @@ components:
               $ref: '#/components/schemas/LukketPeriode'
             gjenstående:
               $ref: '#/components/schemas/Gjenstaaende'
+            dagpengeperiode:
+              description: Antall uker man har innvilget dagpenger for
+              type: integer
             sistEndret:
               description: Tidspunktet siste ferdigstilte behandling i saken ble ferdig
               type: string

@@ -62,6 +62,7 @@ class Sak(
     }
 
     val gjenståendeSanksjon: Int? by lazy { runCatching { sisteBehandling.resultat.gjenståendeSanksjon }.getOrNull() }
+    val dagpengeperiode: Int? by lazy { runCatching { sisteBehandling.resultat.dagpengeperiode }.getOrNull() }
     val gjenståendeTidsbegrensetBortfall: Int? by lazy {
         runCatching { sisteBehandling.resultat.gjenståendeTidsbegrensetBortfall }.getOrNull()
     }
