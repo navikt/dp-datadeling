@@ -1,15 +1,15 @@
 {
   "collection": "(à la carte)",
-  "version": "2026.12.07-102229-bbe707e",
+  "version": "2026.12.14-110923-4ab6e7a",
   "scope": "repo",
   "source_repo": "navikt/copilot",
-  "source_sha": "bbe707e8c435ed413285ba5919b6bdc4d15b809c",
+  "source_sha": "f7633de780f4a703d8135628c9938ecf0a0935be",
   "installed_at": "2026-12-02T10:42:07Z",
   "files": [
     {
       "path": ".github/skills/tokenx-auth/",
-      "hash": "3761a9999f908e62",
-      "revision": "bbe707e8c435ed413285ba5919b6bdc4d15b809c"
+      "hash": "0ebfaf727001e7c3",
+      "revision": "f7633de780f4a703d8135628c9938ecf0a0935be"
     }
   ]
 }
