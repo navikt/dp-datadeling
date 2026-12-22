@@ -80,7 +80,7 @@ class MeldepliktAdapterClient(
 
             if (!response.status.isSuccess()) {
                 val body = response.bodyAsText()
-                logger.error { "Klarte ikke å hente innsendte meldekort fra adapter, status: ${response.status}, melding: $body" }
+                logger.error { "Klarte ikke å hente innsendte meldekort fra adapter, status: ${response.status}" }
                 sikkerlogger.error {
                     "Klarte ikke å hente innsendte meldekort for ident $ident, status: ${response.status}, melding: $body"
                 }
@@ -116,7 +116,7 @@ class MeldepliktAdapterClient(
 
             if (!response.status.isSuccess()) {
                 val body = response.bodyAsText()
-                logger.error { "Klarte ikke å hente meldekort fra adapter, status: ${response.status}, melding: $body" }
+                logger.error { "Klarte ikke å hente meldekort fra adapter, status: ${response.status}" }
                 sikkerlogger.error { "Klarte ikke å hente meldekort for ident $ident, status: ${response.status}, melding: $body" }
                 throw RuntimeException("Klarte ikke å hente meldekort")
             }
