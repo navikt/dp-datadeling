@@ -16,7 +16,7 @@
     </appender>
 
 
-    <logger name="no.nav.helse.rapids_rivers" level="DEBUG" />
+    <logger name="no.nav.helse.rapids_rivers" level="INFO" />
 
     <logger name="tjenestekall" level="DEBUG" additivity="false">
         <appender-ref ref="team-logs" />
